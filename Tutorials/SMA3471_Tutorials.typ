@@ -877,9 +877,31 @@
   )
 
   #sub-question(
-    [The CDF of $X$ and $P(X >= 1)$.],
+    [The CDF of $X$],
     answer: answer-box()[
+      $
+        F(x) & = 1/4 integral_(0)^(x) 1/sqrt(t) dif t && quad "for " 0 lt.eq x lt.eq 4 \
+             & = 1/2 sqrt(x)
+      $
 
+      Thus:
+      $
+        F(x) = cases(
+          0 & ", " x < 0,
+          1/2 sqrt(x) & ", " 0 lt.eq x lt 4,
+          1 & ", " x gt.eq 4
+        )
+      $
+    ],
+  )
+
+  #sub-question(
+    [$P(X >= 1)$.],
+    answer: answer-box()[
+      $
+        P(X gt.eq 1) & = 1 - 1/2 sqrt(1) \
+                     & = 1/2
+      $
     ],
   )
 ]
@@ -898,14 +920,45 @@
   #sub-question(
     [The value of the constant $k$.],
     answer: answer-box()[
-
+      $
+        1 & = k integral_(0)^(1)(x - x^2) dif x \
+          & = k [x^2/2 - x^3 /3]_(0)^(1) \
+          & = k 1 /6 \
+        k & = 6
+      $
     ],
   )
 
   #sub-question(
-    [The CDF of $X$ and the value of $m$ such that $G(x) = 1/2$.],
+    [The CDF of $X$.],
     answer: answer-box()[
 
+      $
+        G(x) & = 6 integral_(0)^(x) (t - t^2) dif t && quad "for " 0 lt.eq x lt.eq 1 \
+             & = 3x^2 - 2x^(3)
+      $
+      $
+        G(x) = cases(
+          0 & ", " x < 0,
+          3x^2 - 2x^(3) & ", " 0 lt.eq x < 1,
+          1 & ", " x > 1
+        )
+      $
+    ],
+  )
+
+  #sub-question(
+    [The value of $m$ such that $G(m) = 1/2$.],
+    answer: answer-box()[
+      $
+        1/2 & = 3m^2 - 2m^(3)
+      $
+      #let sols = solve-cubic(4, -6, 0, 1)
+      The solutions are #fmt(sols.at(0)), #fmt(sols.at(1)) and #fmt(sols.at(2)).
+      The only solution possible for this function without violating Kolmogorov's axioms is #fmt(sols.at(2)). Thus:
+      $
+        m = #fmt(sols.at(2))
+      $
     ],
   )
 ]
@@ -921,94 +974,275 @@
         "0," & "elsewhere"
       )
     $,
-    answer: [#answer-box()],
+    answer: answer-box()[
+      $
+        G(x) & = integral_(0)^(x) 1/3 dif t       && quad "for " 0 lt.eq x lt 1 \
+             & = x/3 \
+        G(x) & = integral_(0)^(x) 1/3 dif t       && quad "for " 1 lt.eq x lt 2 \
+             & = 1/3 + integral_(1)^(x) 0 dif t \
+             & = 1/3 \
+        G(x) & = integral_(0)^(x) 1/3 dif t       && quad "for " 2 lt.eq x lt.eq 4 \
+             & = 1/3 + integral_(2)^(x) 1/3 dif t \
+             & = 1/3 + x/3 - 2/3 \
+             & = frac(x - 1, 3)
+      $
+      Thus:
+      $
+        G(x) = cases(
+          0 & ", " x <0,
+          x/3 & ", " 0 lt.eq x < 1,
+          1/3 & ", " 1 lt.eq x < 2,
+          frac(x - 1, 3) & ", " 2 lt.eq x < 4,
+          1 & ", " x gt.eq 4
+        )
+      $
+    ],
   )
   #sub-question(
     $
       f(x) = cases(
-        1/2"," & 0 <= x <= 1,
+        x/2"," & 0 <= x <= 1,
         1/2"," & 1 <= x <= 2,
         (3-x)/2"," & 2 <= x <= 3,
         "0," & "elsewhere"
       )
     $,
-    answer: [#answer-box()],
+    answer: answer-box()[,
+      $
+        F(x) & = integral_(0)^(x) t/2 dif t                  && quad "for " 0 lt.eq x lt 1 \
+             & = x^2/4 \
+        F(x) & = 1/4 + integral_(1)^(x) 1/2 dif t            && quad "for " 1 lt.eq x lt 2 \
+             & = 1/4 + x/2 - 1/2 \
+             & = frac(2x - 1, 4) \
+        F(x) & = 3/4 + integral_(2)^(x) frac(3 - t, 2) dif t && quad "for " 2 lt.eq x lt.eq 3 \
+             & = 3/4 + frac(6x - x^2, 4) - 2 \
+             & = frac(-x^2 + 6x - 5, 4)
+      $
+      Thus:
+      $
+        F(x) = cases(
+          0 & ", " x <0,
+          x^2/4 & ", " 0 lt.eq x < 1,
+          frac(2x - 1, 4) & ", " 1 lt.eq x < 2,
+          frac(-x^2 + 6x - 5, 4) & ", " 2 lt.eq x < 3,
+          1 & ", " x gt.eq 3
+        )
+      $
+    ],
   )
 ]
 
 #numed-question(
-  lead: [If the CDF of a random variable Y is given by $F(x) = 1 - 9/y^3$ for $Y >= 3$ and $F(x) = 0$ for $Y < 3$, find $P(X <= 5)$, $P(X > 8)$ and the PDF of X.],
+  lead: [If the CDF of a random variable Y is given by $F(y) = 1 - 9/y^3$ for $Y > 3$ and $F(y) = 0$ for $Y < 3$. Find:],
 )[
-  #answer-box()
+  #sub-question(
+    [$P(Y <= 5)$],
+    answer: answer-box()[
+      $
+        P(Y <= 5) & = 9/5^(3) \
+                  & = #simp-frac(125 - 9, 125)
+      $
+    ],
+  )
+
+  #sub-question(
+    [$P(Y > 8)$],
+    answer: answer-box()[
+      $
+        P(Y > 8) & = 9/8^(3) \
+                 & = #simp-frac(9, 512)
+      $
+    ],
+  )
+
+  #sub-question(
+    [The PDF of Y.],
+    answer: answer-box()[
+      $
+        F(y) = cases(
+          0 & ", " y < 3,
+          1 - 9/y^(3) & ", " gt 3
+        )
+      $
+      $
+        f(y) & = 0                              && quad "for " y lt 3 \
+        F(3) & = 1 - 9/27 = 2/3 \
+        f(y) & = frac(dif, dif t) (1 - 9/t^(3)) && quad "for " y gt 3 \
+             & = 27/y^4
+      $
+
+      Thus:
+      $
+        f(y) = cases(
+          0 & ", " y < 3,
+          2/3 & ", " y = 3,
+          27/y^(4) & ", " y > 3
+        )
+      $
+    ],
+  )
 ]
 
 = Exercise 4
+#{
+  let xs = (2, 3, 4, 5, 6)
+  let probs = (0.01, 0.25, 0.4, 0.3, 0.04)
 
-#numed-question(
-  lead: [Suppose X has a probability mass function given by the table below
-    #align(center)[
-      #table(
-        columns: 6,
-        align: center,
-        $x$, "2", "3", "4", "5", "6",
-        $P(X=x)$, "0.01", "0.25", "0.4", "0.3", "0.04",
-      )
+  // Pair x and P(X=x) together
+  let pairs = xs.zip(probs)
+
+  // Mean: E[X] = sum(x * P(X=x))
+  let mean = pairs.map(((x, p)) => x * p).sum()
+
+  // Variance: Var(X) = sum((x - mean)^2 * P(X=x))
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+
+  numed-question(
+    lead: [
+      Suppose $X$ has a probability mass function given by the table below:
+      #align(center)[
+        #table(
+          columns: 6,
+          align: center,
+          $x$, ..xs.map(x => [#x]),
+          $P(X=x)$, ..probs.map(p => [#p]),
+        )
+      ]
+      Find the mean and variance of $X$.
+    ],
+  )[
+    #answer-box()[
+      The mean (expected value) is given by:
+      $
+        mu = E[X] & = sum x dot P(X=x) \
+                  & = (2)(0.01) + (3)(0.25) + (4)(0.4) + (5)(0.3) + (6)(0.04) \
+                  & = mean
+      $
+
+      The variance is given by:
+      $
+        sigma^2 = "Var"(X) & = sum (x - mu)^2 dot P(X=x) \
+                           & = (2 - mean)^2 (0.01) + (3 - mean)^2 (0.25) + (4 - mean)^2 (0.4) \
+                           & "   " + (5 - mean)^2 (0.3) + (6 - mean)^2 (0.04) \
+                           & = #fmt(variance) quad (#dec-to-frac(variance))
+      $
     ]
-    Find the mean and variance of; X],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [Suppose X has a probability mass function given by the table below
-    #align(center)[
-      #table(
-        columns: 6,
-        align: center,
-        $x$, "11", "12", "13", "14", "15",
-        $P(X=x)$, "0.4", "0.2", "0.2", "0.1", "0.1",
-      )
-    ]
-    Find the mean and variance of; X],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [Let X be a random variable with $P(X = 1) = 0.2$, $P(X = 2) = 0.3$, and $P(X = 3) = 0.5$. What is the expected value and standard deviation of;],
-)[
-  #sub-question-group()[
-    #sub-question([X], answer: [#answer-box()])
-    #sub-question([$Y = 5X - 10$], answer: [#answer-box()])
   ]
-]
+}
+
+#{
+  let xs = range(11, 16)
+  let probs = (0.4, 0.2, 0.2, 0.1, 0.1)
+  let pairs = xs.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  numed-question(
+    lead: [Suppose $X$ has a probability mass function given by the table below
+      #align(center)[
+        #table(
+          columns: (auto, ..xs.map(_ => auto)),
+          align: center,
+          $x$, ..xs.map(x => [#x]),
+          $P(X=x)$, ..probs.map(p => [#p]),
+        )
+      ]
+      Find the mean and variance of $X$],
+  )[
+    #answer-box()
+    The mean is:
+    $
+      mu & = sum x dot P(X = x) \
+         & = mean
+    $
+
+    The variance:
+    $
+      sigma^2 & = sum (x - mu)^2 dot P(X = x) \
+              & = variance
+    $
+  ]
+}
+
+#{
+  let xs = range(1, 4)
+  let probs = (0.2, 0.3, 0.5)
+  let pairs = xs.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  let std-dev = calc.sqrt(variance)
+  let mean-y = 5 * mean - 10
+  let std-dev-y = 5 * std-dev
+  numed-question(
+    lead: [Let $X$ be a random variable with $P(X = 1) = 0.2$, $P(X = 2) = 0.3$, and $P(X = 3) = 0.5$. What is the expected value and standard deviation of;],
+  )[
+    #sub-question(
+      [$X$],
+      answer: answer-box()[
+        The PMF is:
+        #align(center)[
+          #table(
+            columns: (auto, ..xs.map(_ => auto)),
+            align: center,
+            $x$, ..xs.map(x => [#x]),
+            $P(X=x)$, ..probs.map(p => [#p]),
+          )
+        ]
+        The expected value is:
+        $
+          mu & = sum x dot P(X = x) \
+             & = mean
+        $
+
+        The standard deviation:
+        $
+          sigma & = sqrt(sum (x - mu)^2 dot P(X = x)) \
+                & = #fmt(std-dev)
+        $
+      ],
+    )
+    #sub-question(
+      [$Y = 5X - 10$],
+      answer: answer-box()[
+        Using linear transformation properties:
+        $
+             mu_Y & = 5mu_X - 10 \
+                  & = 5(mean) - 10 \
+                  & = #mean-y \
+          sigma_Y & = |5|sigma_X \
+                  & = 5(#fmt(std-dev)) \
+                  & approx #fmt(std-dev-y)
+        $
+      ],
+    )
+  ]
+}
 
 #numed-question(
-  lead: [A random variable W has the probability distribution shown below,
+  lead: [A random variable $W$ has the probability distribution shown below,
     #align(center)[
       #table(
         columns: 5,
         align: center,
         $w$, "0", "1", "2", "3",
-        $P(W=w)$, "2d", "0.3", "d", "0.1",
+        $P(W=w)$, $2d$, $0.3$, $d$, $0.1$,
       )
     ]
-    Find the values of the constant d hence determine the mean and variance of W. Also find the mean and variance of $Y = 10X + 25$],
+    Find the values of the constant $d$ hence determine the mean and variance of $W$. Also find the mean and variance of $Y = 10X + 25$],
 )[
   #answer-box()
 ]
 
 #numed-question(
-  lead: [A random variable X has the probability distribution shown below,
+  lead: [A random variable $X$ has the probability distribution shown below,
     #align(center)[
       #table(
         columns: 6,
         align: center,
         $x$, "1", "2", "3", "4", "5",
-        $P(X=x)$, "7c", "5c", "4c", "3c", "c",
+        $P(X=x)$, $7c$, $5c$, $4c$, $3c$, $c$,
       )
     ]
-    Find the values of the constant c hence determine the mean and variance of X.],
+    Find the values of the constant $c$ hence determine the mean and variance of $X$.],
 )[
   #answer-box()
 ]

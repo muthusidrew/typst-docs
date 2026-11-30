@@ -1878,17 +1878,187 @@ $
         draw-cell(2 * calc.pi, k, part: "left", dir: -1) // half cell at beta*z = 2pi
       }
 
-      // Cross cluster around beta*z = pi/2
-      let cx1 = 0.5 * pi-x
-      for pt in ((cx1, cy), (cx1 - 0.32, cy), (cx1 + 0.32, cy), (cx1, cy + 0.34), (cx1, cy - 0.34)) {
-        e-into(pt)
-      }
-
-      // Dot cluster around beta*z = 3pi/2
-      let cx2 = 1.5 * pi-x
-      for pt in ((cx2, cy), (cx2 - 0.32, cy), (cx2 + 0.32, cy), (cx2, cy + 0.34), (cx2, cy - 0.34)) {
-        e-out(pt)
+      // E field: E_x ~ sin(pi y/b) sin(beta z), symbol size scales with |E|
+      for i in range(1, 12) {
+        let zr = i * calc.pi / 6 // beta*z in radians
+        for y in (0.2, 0.35, 0.5, 0.65, 0.8) {
+          let v = calc.sin(calc.pi * y) * calc.sin(zr)
+          if calc.abs(v) > 0.2 {
+            let pos = (zr * sx, y * y-top)
+            let r = 0.05 + 0.1 * calc.abs(v)
+            if v > 0 { e-into(pos, radius: r) } else { e-out(pos, radius: r) }
+          }
+        }
       }
     }),
+  )
+]
+
+#align(center)[
+  #figure(
+    canvas({
+      import draw: *
+
+      let sx = 5.0 / calc.pi // x-units per radian of beta*z (same as yz figure)
+      let a-top = 3.4 // plot height, representing x/a from 0 to 1
+      let z-max = 2 * calc.pi
+
+      // Walls at x = 0 and x = a
+      line((0, 0), (z-max * sx + 0.3, 0), stroke: 0.9pt + black)
+      line((0, a-top), (z-max * sx + 0.3, a-top), stroke: 0.9pt + black)
+
+      // Axes
+      line((0, 0), (z-max * sx + 0.7, 0), stroke: 0.9pt + black, mark: (end: "stealth", fill: black))
+      line((0, 0), (0, a-top + 0.45), stroke: 0.9pt + black, mark: (end: "stealth", fill: black))
+      content((z-max * sx + 0.95, 0), [$beta z$])
+      content((0, a-top + 0.68), [$x/a$])
+
+      // Dashed reference lines at pi/2, pi, 3pi/2, 2pi
+      for k in range(1, 5) {
+        let x = k * calc.pi / 2 * sx
+        line((x, 0), (x, a-top), stroke: (paint: black, thickness: 0.6pt, dash: "dashed"))
+        content((x, -0.35), [$#k pi / 2$])
+      }
+
+      // E field: straight lines along x, thickness ~ |sin(beta z)|, direction from sign
+      for i in range(1, 24) {
+        let zr = i * calc.pi / 12
+        let s = calc.sin(zr)
+        if calc.abs(s) > 0.15 {
+          let x = zr * sx
+          let (p0, p1) = if s > 0 { ((x, 0.15), (x, a-top - 0.15)) } else { ((x, a-top - 0.15), (x, 0.15)) }
+          line(
+            p0,
+            p1,
+            stroke: (paint: black, thickness: 0.4pt + 1.0pt * calc.abs(s)),
+            mark: (end: "stealth", fill: black, scale: 0.5),
+          )
+        }
+      }
+
+      // H_y: out of the page where sin > 0, into the page where sin < 0
+      for i in range(1, 12) {
+        let zr = i * calc.pi / 6
+        let s = calc.sin(zr)
+        if calc.abs(s) > 0.2 {
+          let pos = (zr * sx + 0.15, a-top / 2)
+          let r = 0.05 + 0.1 * calc.abs(s)
+          if s > 0 { e-out(pos, radius: r) } else { e-into(pos, radius: r) }
+        }
+      }
+    }),
+    caption: [Mid-plane ($y = b/2$) fields: $E_x$ (lines) and $H_y$ (symbols)],
+  )
+]
+
+
+#align(center)[
+  #figure(
+    canvas({
+      import draw: *
+
+      ortho(x: 32deg, y: 28deg, {
+        let Lz = 7.5 // length of guide shown (beta*z from 0 to 2pi)
+        let B = 2.4 // height, y direction
+        let A = 2.4 // depth, x direction
+        let sz = Lz / (2 * calc.pi)
+        let wire = (paint: luma(120), thickness: 0.6pt)
+
+        // World -> projection coordinates: (x, y, z) -> (z, y, x)
+
+        // --- Waveguide wireframe ---
+        for zz in (0, Lz) {
+          line((zz, 0, 0), (zz, B, 0), (zz, B, A), (zz, 0, A), close: true, stroke: wire)
+        }
+        for (yy, ww) in ((0, 0), (B, 0), (B, A), (0, A)) {
+          line((0, yy, ww), (Lz, yy, ww), stroke: wire)
+        }
+
+        // --- Axes (outside the guide) ---
+        line((0, 0, 0), (Lz + 0.8, 0, 0), stroke: 0.8pt + black, mark: (end: "stealth", fill: black, scale: 0.5))
+        line((0, 0, 0), (0, B + 0.7, 0), stroke: 0.8pt + black, mark: (end: "stealth", fill: black, scale: 0.5))
+        line((0, 0, 0), (0, 0, A + 0.7), stroke: 0.8pt + black, mark: (end: "stealth", fill: black, scale: 0.5))
+        content((Lz + 1.05, 0, 0), [$z$])
+        content((0, B + 0.95, 0), [$y$])
+        content((0, 0, A + 0.95), [$x$])
+
+        // --- E field (blue): arrows along x ---
+        for i in range(1, 12) {
+          let zr = i * calc.pi / 6
+          for yn in (0.25, 0.5, 0.75) {
+            let v = calc.sin(calc.pi * yn) * calc.sin(zr)
+            if calc.abs(v) > 0.15 {
+              line(
+                (zr * sz, yn * B, A / 2 - 0.45 * A * v),
+                (zr * sz, yn * B, A / 2 + 0.45 * A * v),
+                stroke: 1.1pt + blue,
+                mark: (end: "stealth", fill: blue, scale: 0.5),
+              )
+            }
+          }
+        }
+
+        // |H| in the yz plane, normalized to 1 (yn = y/b, zr = beta*z in radians)
+        let h-mag(yn, zr, r: 1.0) = {
+          let s = calc.sin(calc.pi * yn)
+          let c = calc.cos(calc.pi * yn)
+          calc.sqrt(calc.pow(s * calc.sin(zr), 2) + calc.pow(r * c * calc.cos(zr), 2))
+        }
+
+        let draw-cell(c, K, wn, part, dir) = {
+          let N = 40
+          let y0 = (calc.asin(K) / 1rad) / calc.pi
+          let right = ()
+          let left = ()
+          for i in range(N + 1) {
+            let t = i / N
+            let y = y0 + (1 - 2 * y0) * (1 - calc.cos(calc.pi * t)) / 2
+            let s = calc.sin(calc.pi * y)
+            let dz = calc.acos(calc.min(1.0, K / s)) / 1rad
+            right.push(((c + dz) * sz, y * B, wn * A))
+            left.push(((c - dz) * sz, y * B, wn * A))
+          }
+          let pts = if part == "full" { right + left.rev() } else if part == "right" { right } else { left.rev() }
+          if dir == -1 { pts = pts.rev() }
+
+          // Segment-by-segment stroke scaled by |H|
+          let ring = if part == "full" { pts + (pts.first(),) } else { pts }
+          for j in range(ring.len() - 1) {
+            let p = ring.at(j)
+            let q = ring.at(j + 1)
+            let m = h-mag((p.at(1) + q.at(1)) / (2 * B), (p.at(0) + q.at(0)) / (2 * sz))
+            line(p, q, stroke: (
+              paint: red.lighten((1 - m) * 70%),
+              thickness: 0.4pt + 1.3pt * m,
+              cap: "round",
+            ))
+          }
+
+          // Arrowheads, sized by |H| at that spot
+          let h = calc.quo(N, 2)
+          let heads = if part == "full" { (h, N + 1 + h) } else { (h,) }
+          for j in heads {
+            let p = pts.at(j)
+            let m = h-mag(p.at(1) / B, p.at(0) / sz)
+            line(
+              pts.at(j - 3),
+              pts.at(j + 3),
+              stroke: 0.9pt + red,
+              mark: (end: "stealth", fill: red, scale: 0.3 + 0.6 * m),
+            )
+          }
+        }
+
+        // Planes (normalized x/a) to draw the H loops in; add more, e.g. (0.25, 0.75)
+        for wn in (0.5,) {
+          for k in range(1, 10).map(i => i / 10) {
+            draw-cell(0, k, wn, "right", -1)
+            draw-cell(calc.pi, k, wn, "full", 1)
+            draw-cell(2 * calc.pi, k, wn, "left", -1)
+          }
+        }
+      })
+    }),
+    caption: [Standing-wave fields in the guide: #text(blue)[electric ($E_x$)] and #text(red)[magnetic (flux loops in $"yz"$)]],
   )
 ]

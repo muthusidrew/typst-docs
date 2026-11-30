@@ -256,8 +256,8 @@
 #let dec-to-frac(
   val,
   max-denom: 100000,
-  tol: 1e-6, // |x - n/d| tolerance
-  snap-tol: 1e-12, // "is this float actually an integer?" tolerance
+  tol: 1e-8, // |x - n/d| tolerance
+  snap-tol: 1e-9, // "is this float actually an integer?" tolerance
 ) = {
   // Exact integers
   if type(val) == int { return $#val$ }
@@ -454,4 +454,42 @@
 
 #let fmt(c, d: 4) = {
   str(calc.round(c, digits: d))
+}
+
+
+#let solve-cubic(a, b, c, d) = {
+  // Normalize to depressed cubic: t^3 + p*t + q = 0
+  let p = (3 * a * c - b * b) / (3 * a * a)
+  let q = (2 * b * b * b - 9 * a * b * c + 27 * a * a * d) / (27 * a * a * a)
+  let offset = -b / (3 * a)
+
+  let delta = (q * q) / 4 + (p * p * p) / 27
+  let eps = 1e-12
+
+  if calc.abs(delta) < eps {
+    if calc.abs(q) < eps {
+      // Triple root
+      return (offset,)
+    } else {
+      // One single root and one double root
+      let u = if q > 0 { -calc.pow(q / 2, 1 / 3) } else { calc.pow(-q / 2, 1 / 3) }
+      return (2 * u + offset, -u + offset)
+    }
+  } else if delta > 0 {
+    // One real root
+    let sqrt-d = calc.sqrt(delta)
+    let u-arg = -q / 2 + sqrt-d
+    let v-arg = -q / 2 - sqrt-d
+    let u = if u-arg >= 0 { calc.pow(u-arg, 1 / 3) } else { -calc.pow(-u-arg, 1 / 3) }
+    let v = if v-arg >= 0 { calc.pow(v-arg, 1 / 3) } else { -calc.pow(-v-arg, 1 / 3) }
+    return (u + v + offset,)
+  } else {
+    // Three distinct real roots (trigonometric method)
+    let r = 2 * calc.sqrt(-p / 3)
+    let phi = calc.acos((-q / 2) / calc.sqrt(-calc.pow(p / 3, 3))) / 1rad
+    let t1 = r * calc.cos((phi / 3) * 1rad)
+    let t2 = r * calc.cos(((phi + 2 * calc.pi) / 3) * 1rad)
+    let t3 = r * calc.cos(((phi + 4 * calc.pi) / 3) * 1rad)
+    return (t1 + offset, t2 + offset, t3 + offset)
+  }
 }
