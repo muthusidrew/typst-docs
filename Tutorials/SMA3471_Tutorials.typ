@@ -648,7 +648,7 @@
 
 #numed-question(
   lead: [
-    Suppose that the random variable X has p.d.f. given by
+    Suppose that the random variable $X$ has probability density function given by
     $
       f(x) = cases(
         c x "," & 0 <= x <= 1,
@@ -1203,7 +1203,7 @@
     #sub-question(
       [$Y = 5X - 10$],
       answer: answer-box()[
-        Using linear transformation properties:
+        For a linear transformation $Y = a X + b$ where $a$ and $b$ are constants, the mean shifts and scales by $a mu + b$ while the variance scales only by $a^2 sigma^2$.
         $
              mu_Y & = 5mu_X - 10 \
                   & = 5(mean) - 10 \
@@ -1217,198 +1217,744 @@
   ]
 }
 
-#numed-question(
-  lead: [A random variable $W$ has the probability distribution shown below,
-    #align(center)[
-      #table(
-        columns: 5,
-        align: center,
-        $w$, "0", "1", "2", "3",
-        $P(W=w)$, $2d$, $0.3$, $d$, $0.1$,
-      )
+#{
+  let d = (1 - 0.4) / 3
+  let ws = range(0, 4)
+  let probs = (2 * d, 0.3, d, 0.1)
+  let pairs = ws.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  let mean-y = 10 * mean + 25
+  let variance-y = 10 * 10 * variance
+  numed-question(
+    lead: [A random variable $W$ has the probability distribution shown below,
+      #align(center)[
+        #table(
+          columns: 5,
+          align: center,
+          $w$, "0", "1", "2", "3",
+          $P(W=w)$, $2d$, $0.3$, $d$, $0.1$,
+        )
+      ]
+      Find the values of the constant $d$ hence determine the mean and variance of:
+    ],
+  )[
+    #answer-box()[
+      $
+        d & = frac(1 - 0.4, 3) \
+          & = #d
+      $
     ]
-    Find the values of the constant $d$ hence determine the mean and variance of $W$. Also find the mean and variance of $Y = 10X + 25$],
-)[
-  #answer-box()
-]
+    #sub-question(
+      [$W$],
+      answer: answer-box()[
+        The mean is:
+        $
+          mu & = sum [w dot P(W = w)] \
+             & = mean
+        $
+        The variance is:
+        $
+          sigma^2 & = sum [(w - mu)^2 dot P(W = w)] \
+                  & = variance
+        $
+      ],
+    )
 
-#numed-question(
-  lead: [A random variable $X$ has the probability distribution shown below,
-    #align(center)[
-      #table(
-        columns: 6,
-        align: center,
-        $x$, "1", "2", "3", "4", "5",
-        $P(X=x)$, $7c$, $5c$, $4c$, $3c$, $c$,
-      )
-    ]
-    Find the values of the constant $c$ hence determine the mean and variance of $X$.],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [The random variable Z has the probability distribution shown below,
-    #align(center)[
-      #table(
-        columns: 6,
-        align: center,
-        $z$, "2", "3", "5", "7", "11",
-        $P(Z=z)$, $1/6$, $1/3$, $1/4$, $x$, $y$,
-      )
-    ]
-    If $E(Z) = 4 1/3$, find the values of x and y hence determine the variance of Z],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [A discrete random variable M has the probability distribution
-    $
-      f(m) = cases(
-        m/36",", & m = 1, 2, 3, ..., 8,
-        0",", & "elsewhere"
-      )
-    $
-    find the mean and variance of M],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [For a discrete random variable Y the probability distribution is
-    $
-      f(y) = cases(
-        (5-y)/10",", & y = 1, 2, 3, 4,
-        0",", & "elsewhere"
-      )
-    $
-    calculate $E(Y)$ and $op("var")(Y)$],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [Suppose X has a pmf given by
-    $
-      f(x) = cases(
-        k x",", & "for " x = 1, 2, 3, 4,
-        0",", & "elsewhere"
-      )
-    $
-    find the value of the constant k hence obtain the mean and variance of X],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [A team of 3 is to be chosen from 4 girl and 6 boys. If X is the number of girls in the team, find the probability distribution of X hence determine the mean and variance of X],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [A fair six sided die has; '1' on one face, '2' on two of it's faces and '3' on the remaining three faces. The die is rolled twice. If T is the total score write down the probability distribution of T hence determine;],
-)[
-  #sub-question-group()[
-    #sub-question([The probability that T is more than 4], answer: [#answer-box()])
-    #sub-question([The mean and variance of T], answer: [#answer-box()])
+    #sub-question(
+      [$Y = 10W + 25$],
+      answer: answer-box()[
+        Using linear transformation properties
+        $
+               mu_Y & = 10mu + 25 \
+                    & = 10(mean) + 25 \
+                    & = #mean-y \
+          sigma_Y^2 & = 10^2 sigma^2 \
+                    & approx #fmt(variance-y)
+        $
+      ],
+    )
   ]
-]
+}
 
+#{
+  let pprobs = (7, 5, 4, 3, 1)
+  let c = 1 / pprobs.sum()
+  let xs = range(1, 6)
+  let probs = pprobs.map(x => x * c)
+  let pairs = xs.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  numed-question(
+    lead: [A random variable $X$ has the probability distribution shown below,
+      #align(center)[
+        #table(
+          columns: 6,
+          align: center,
+          $x$, "1", "2", "3", "4", "5",
+          $P(X=x)$, $7c$, $5c$, $4c$, $3c$, $c$,
+        )
+      ]
+      Find the values of the constant $c$ hence determine the mean and variance of $X$.],
+  )[
+    #answer-box()[
+      $
+        c & = 1/pprobs.sum() \
+      $
+      The mean is:
+      $
+        mu & = sum [x dot P(X = x)] \
+           & = #fmt(mean)
+      $
+      The variance is:
+      $
+        sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
+                & = #fmt(variance)
+      $
+
+    ]
+  ]
+}
+
+
+#{
+  let (x, y) = solve-2x2(1, 1, 1 - (1 / 6) - (1 / 3) - (1 / 4), 7, 11, (13 / 3) - (2 / 6) - (3 / 3) - (5 / 4))
+  let zs = range(0, 4)
+  let probs = ((1 / 6), (1 / 3), (1 / 4), x, y)
+  let pairs = zs.zip(probs)
+  let variance = pairs.map(((x, p)) => calc.pow(x - 13 / 3, 2) * p).sum()
+  numed-question(
+    lead: [The random variable Z has the probability distribution shown below,
+      #align(center)[
+        #table(
+          columns: 6,
+          align: center,
+          $z$, "2", "3", "5", "7", "11",
+          $P(Z=z)$, $1/6$, $1/3$, $1/4$, $x$, $y$,
+        )
+      ]
+      If $E(Z) = 4 1/3$, find the values of x and y hence determine the variance of Z],
+  )[
+    #answer-box()[
+      We know the total probability should be 1 thus:
+      $
+        x + y + 1/6 + 1/3 + 1/4 & = 1 \
+                          x + y & = 1/4
+      $
+      We also know the mean is calculated as:
+      $
+              mu & = sum[z dot P(Z = z)] \
+            13/3 & = 1/3 + 1 + 5/4 + 7x + 11y \
+        7x + 11y & = 7/4
+      $
+      Solving the two equations simultaneously yields:
+      $
+        x = #dec-to-frac(x) \
+        y = #dec-to-frac(y)
+      $
+      The variance is:
+      $
+        sigma^2 & = sum [(z - mu)^2 dot P(Z = z)] \
+                & = #dec-to-frac(variance) \
+                & = #fmt(variance)
+      $
+    ]
+
+  ]
+}
+
+
+#{
+  let ms = range(1, 9)
+  let probs = ms.map(x => x / 36)
+  let pairs = ms.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  numed-question(
+    lead: [A discrete random variable $M$ has the probability distribution
+      $
+        f(m) = cases(
+          m/36"," & m = 1 \, 2\, 3\, dots\, 8,
+          0"," & "elsewhere"
+        )
+      $
+      find the mean and variance of $M$],
+  )[
+    #answer-box()[
+      The PMF table is:
+      #align(center)[
+        #table(
+          columns: (auto, ..ms.map(_ => auto)),
+          align: center,
+          $M$, ..ms.map(x => [#x]),
+          $P(M=m)$, ..ms.map(x => simp-frac(x, 36)),
+        )
+      ]
+      The expectation is:
+      $
+        E(x) & = sum [m dot P(M = m)] \
+             & = #dec-to-frac(mean) \
+             & = #fmt(mean)
+      $
+      The variance is:
+      $
+        op("Var")(x) & = sum [(m - mu)^2 dot P(M = m)] \
+                     & = #dec-to-frac(variance) \
+                     & = #fmt(variance)
+      $
+    ]
+  ]
+}
+
+#{
+  let ys = range(1, 5)
+  let probs = ys.map(x => (5 - x) / 10)
+  let pairs = ys.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  numed-question(
+    lead: [For a discrete random variable Y the probability distribution is
+      $
+        f(y) = cases(
+          (5-y)/10"," & y = 1\, 2\, 3\, 4,
+          0"," & "elsewhere"
+        )
+      $
+      Calculate $E(Y)$ and $op("Var")(Y)$],
+  )[
+    #answer-box()[
+      The PMF table is:
+      #align(center)[
+        #table(
+          columns: (auto, ..ys.map(_ => auto)),
+          align: center,
+          $Y$, ..ys.map(x => [#x]),
+          $P(Y=y)$, ..ys.map(x => simp-frac((5 - x), 10)),
+        )
+      ]
+      The mean is:
+      $
+        mu & = sum [y dot P(Y = y)] \
+           & = #fmt(mean)
+      $
+      The variance is:
+      $
+        sigma^2 & = sum [(y - mu)^2 dot P(Y = y)] \
+                & = #fmt(variance)
+      $
+    ]
+  ]
+}
+
+#{
+  let xs = range(1, 5)
+  let k = 1 / xs.sum()
+  let probs = xs.map(x => x * k)
+  let pairs = xs.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  numed-question(
+    lead: [Suppose X has a PMF given by
+      $
+        f(x) = cases(
+          k x"," & "for " x = 1\, 2\, 3\, 4,
+          0"," & "elsewhere"
+        )
+      $
+      find the value of the constant $k$ hence obtain the mean and variance of X],
+  )[
+    #answer-box()[
+      $
+        k = #dec-to-frac(k)
+      $
+      Hence the PMF table is:
+      #align(center)[
+        #table(
+          columns: (auto, ..xs.map(_ => auto)),
+          align: center,
+          $x$, ..xs.map(x => [#x]),
+          $P(X=x)$, ..xs.map(x => dec-to-frac(x * k)),
+        )
+      ]
+      The mean is:
+      $
+        mu & = sum [x dot P(X = x)] \
+           & = #fmt(mean)
+      $
+      The variance is:
+      $
+        sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
+                & = #fmt(variance)
+      $
+    ]
+  ]
+}
+
+#{
+  let xs = range(0, 4)
+  let probs = xs.map(x => hypergeometric(10, 4, 3, x))
+  let pairs = xs.zip(probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  numed-question(
+    lead: [
+      A team of 3 is to be chosen from 4 girl and 6 boys.
+      If $X$ is the number of girls in the team, find the probability distribution of $X$ hence determine the mean and variance of $X$
+    ],
+  )[
+    #answer-box()[
+      Since a team selection has no replacement the problem is hypergeometric.
+      There are 4 possibilities for the number of girls in the team 0, 1, 2, 3.
+      Thus the PMF is:
+      $
+        P(X = x) & = frac(binom(K, x) binom(N - K, n - x), binom(N, n)) \
+                 & = frac(binom(4, x) binom(10 - 4, 3 - x), binom(10, 3))
+      $
+      This gives us the table:
+      #align(center)[
+        #table(
+          columns: (auto, ..xs.map(_ => auto)),
+          align: center,
+          $X$, ..xs.map(x => [#x]),
+          $P(X=x)$, ..probs.map(x => [#dec-to-frac(x)]),
+        )
+      ]
+      The mean is:
+      $
+        mu & = sum [x dot P(X = x)] \
+           & = #fmt(mean)
+      $
+      The variance is:
+      $
+        sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
+                & = #fmt(variance)
+      $
+    ]
+  ]
+}
+
+#{
+  let xs = range(1, 4)
+  let probs = (1 / 6, 2 / 6, 3 / 6)
+  let faces = (1, 2, 2, 3, 3, 3)
+  let total-outcomes = faces.len() * faces.len() // 36
+
+  // Possible values of T (from 1+1=2 to 3+3=6)
+  let ts = range(2, 7)
+
+  // Count combinations (f1, f2) that sum to t
+  let t-probs = ts.map(t => {
+    let ways = 0
+    for f1 in faces {
+      for f2 in faces {
+        if f1 + f2 == t {
+          ways += 1
+        }
+      }
+    }
+    ways / total-outcomes
+  })
+  let pairs = xs.zip(t-probs)
+  let mean = pairs.map(((x, p)) => x * p).sum()
+  let variance = pairs.map(((x, p)) => calc.pow(x - mean, 2) * p).sum()
+  numed-question(
+    lead: [
+      A fair six sided die has; '1' on one face, '2' on two of it's faces and '3' on the remaining three faces.
+      The die is rolled twice.
+      If $T$ is the total score write down the probability distribution of $T$ hence determine;
+    ],
+  )[
+    #sub-question(
+      [The probability that $T$ is more than 4],
+      answer: answer-box()[
+        The PMF table of the die is:
+        #align(center)[
+          #table(
+            columns: (auto, ..xs.map(_ => auto)),
+            align: center,
+            $x$, ..xs.map(x => [#x]),
+            $P(X=x)$, ..probs.map(x => [#dec-to-frac(x)]),
+          )
+        ]
+
+        The possible values for $t$ are 2, 3, 4, 5, 6:
+        For $t = 2$ you need {1,1}:
+        $
+          1/6 times 1/6 = 1/36
+        $
+
+        For $t = 3$ you need {1,2} in one of two orders:
+        $
+          1/6 times 1/3 times 2 = 1/9
+        $
+
+        For $t = 4$ you need {1,3} in one of two orders or {2,2}:
+        $
+          1/6 times 1/2 times 2 + 1/3 times 1/3 = 5/18
+        $
+
+        For $t = 5$ you need {2,3} in one of two orders:
+        $
+          1/3 times 1/2 times 2 = 1/3
+        $
+
+        For $t = 6$ you need {3,3}:
+        $
+          1/2 times 1/2 = 1/4
+        $
+
+        The PMF table for the total score is:
+        #align(center)[
+          #table(
+            columns: (auto, ..ts.map(_ => auto)),
+            align: center,
+            $t$, ..ts.map(t => [#t]),
+            $P(T=t)$, ..t-probs.map(p => [#dec-to-frac(p)]),
+          )
+        ]
+        Thus:
+        $
+          T > 4 & = #dec-to-frac(t-probs.at(3)) + #dec-to-frac(t-probs.at(4)) \
+                & = #dec-to-frac(t-probs.at(3) + t-probs.at(4))
+        $
+      ],
+    )
+    #sub-question(
+      [The mean and variance of T],
+      answer: answer-box()[
+        The mean is:
+        $
+          mu & = sum [x dot P(X = x)] \
+             & = #fmt(mean)
+        $
+        The variance is:
+        $
+          sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
+                  & = #fmt(variance)
+        $
+      ],
+    )
+  ]
+}
 #numed-question(
-  lead: [The PDF of a continuous r.v R is given by
+  lead: [The PDF of a continuous real value $R$ is given by
     $
       f(r) = cases(
-        k r",", & "for " 0 <= r <= 4,
-        0",", & "elsewhere"
+        k r"," & "for " 0 <= r <= 4,
+        0"," & "elsewhere"
       )
     $
-    (a) Determine c. hence Compute $P(10 <= r <= 2)$, $E(X)$ and $op("Var")(X)$.],
+    Determine $k$. Hence compute:
+  ],
 )[
-  #answer-box()
+  #answer-box()[
+    $
+      k integral_(0)^(4) r dif r & = 1 \
+           k lr(r^2/2 |)_(0)^(4) & = 1 \
+                              8k & = 1 \
+                               k & = 1/8
+    $
+  ]
+
+  #sub-question(
+    [$P(1 <= R <= 2)$(took the liberty of replacing the 10 with a 1 to make it make sense)],
+    answer: answer-box()[
+      $
+        P(1 lt.eq r lt.eq 2) & = 1/8 integral_(1)^(2) r dif r \
+                             & = 1/8[2 - 1/2] \
+                             & = 3/16
+      $
+    ],
+  )
+
+  #sub-question(
+    [$E(R)$],
+    answer: answer-box()[
+      $
+        E(R) & = 1/8 integral_(0)^(4) r^2 dif r \
+             & = 1/8 times 64/3 \
+             & = 8/3 \
+             & = #fmt(8 / 3)
+      $
+    ],
+  )
+
+  #sub-question(
+    [$op("Var")(R)$],
+    answer: answer-box()[
+      $
+        op("Var")(R) & = E(R^2) - E(R)^2 \
+              E(R^2) & = 1/8 integral_(0)^(4) r^3 dif r \
+                     & = 1/8 times 256/4 \
+                     & = 8 \
+              E(R)^2 & = 64/9 \
+        op("Var")(R) & = 8 - 64/9 \
+                     & = #simp-frac(72 - 64, 9)
+      $
+    ],
+  )
 ]
 
 #numed-question(
-  lead: [A continuous r.v M has the PDF given by
+  lead: [A continuous real value M has the PDF given by
     $
       f(m) = cases(
-        k(1 - m/10)",", & "for " M <= 10,
-        0",", & "elsewhere"
+        k(1 - m/10)"," & "for " 0 lt.eq m lt.eq 10 quad "made the lower limit 0 instead of" -oo,
+        0"," & "elsewhere"
       )
     $
-    find the value of the constant k, the mean and the variance of X],
+    Determine $k$. Hence compute:
+  ],
 )[
-  #answer-box()
+  #answer-box()[
+    $
+      k integral_(0)^(10) (1 - m/10) dif m & = 1 \
+                   k [m - m^2/20]_(0)^(10) & = 1 \
+                                        5k & = 1 \
+                                         k & = 1/5
+    $
+  ]
+
+  #sub-question(
+    [$E(M)$],
+    answer: answer-box()[
+      $
+        E(R) & = 1/5 integral_(0)^(10) (m - m^2/10) dif m \
+             & = 1/5 [m^2/2 - m^(3)/30]_(0)^(10) \
+             & = #simp-frac(50, 3 * 5) \
+             & = #fmt(50 / 15)
+      $
+    ],
+  )
+
+  #sub-question(
+    [$op("Var")(M)$],
+    answer: answer-box()[
+      $
+        op("Var")(M) & = E(M^2) - E(M)^2 \
+              E(M^2) & = 1/5 integral_(0)^(10) (m^2 - m^3/10) dif m \
+                     & = 1/5 [m^3/3 - m^(4)/40]_(0)^(10) \
+                     & = #dec-to-frac(1 / 5 * (1e3 / 3 - 1e4 / 40)) \
+              E(M)^2 & = 100/9 \
+        op("Var")(M) & = 50/3 - 100/9 \
+                     & = #dec-to-frac(50 / 3 - 100 / 9) \
+                     & = #fmt(50 / 3 - 100 / 9)
+      $
+    ],
+  )
 ]
 
 #numed-question(
-  lead: [A continuous r.v X has the PDF given by
+  lead: [A continuous real value X has the PDF given by
     $
       f(x) = cases(
-        k(1 - x)",", & "for " 0 <= x <= 1,
-        0",", & "elsewhere"
+        k(1 - x)"," & "for " 0 <= x <= 1,
+        0"," & "elsewhere"
       )
     $
     find the value of the constant k. Also find the mean and the variance of X],
 )[
-  #answer-box()
+  #answer-box()[
+    $
+      k integral_(0)^(1) (1 - x) dif x & = 1 \
+                 k [x - x^2/2]_(0)^(1) & = 1 \
+                                 k 1/2 & = 1 \
+                                     k & = 2
+    $
+
+    The mean is:
+    $
+      E(X) & = 2 integral_(0)^(1) (x - x^2) dif x \
+           & = 2 [x^2/2 - x^(3)/3] \
+           & = 2 times 1/6 \
+           & = 1/3
+    $
+    The variance is:
+    $
+      op("Var")(X) & = E(X^2) - E(X)^2 \
+            E(X^2) & = 2 integral_(0)^(1) (x^2 - x^3) dif x \
+                   & = 2 [x^3/3 - x^(4)/4] \
+                   & = 2 times 1/12 \
+                   & = 1/6 \
+            E(X)^2 & = 1/9 \
+      op("Var")(X) & = 1/6 - 1/9 \
+                   & = #dec-to-frac(1 / 6 - 1 / 9)
+    $
+  ]
 ]
 
 #numed-question(
-  lead: [The lifetime of new bus engines, T years, has continuous PDF
+  lead: [The lifetime of new bus engines, $T$ years, has continuous PDF
     $
       f(t) = cases(
-        d/t^3",", & "if " x >= 1,
-        0",", & "if " x < 1
+        d/t^3"," & "if " t >= 1,
+        0"," & "if " t < 1
       )
     $
-    find the value of the constant d hence determine the mean and standard deviation of T],
+    find the value of the constant $d$ hence determine the mean and standard deviation of $T$],
 )[
-  #answer-box()
-]
+  #answer-box()[
+    $
+      d integral_(1)^(oo) 1/t^(3) dif t & = 1 \
+        d [- frac(1, 2 t^(2))]_(1)^(oo) \
+                            d [0 + 1/2] & = 1 \
+                                      d & = 2
+    $
 
-#numed-question(
-  lead: [An archer shoots an arrow at a target. The distance of the arrow from the centre of the target is a random variable X whose p.d.f. is given by
+    The mean is:
     $
-      f(x) = cases(
-        k(3 + 2x - x^2)",", & "if " x <= 3,
-        0",", & "if " x > 3
-      )
+      E(T) & = 2 integral_(1)^(oo) 1/t^2 dif t \
+           & = 2 [-1/t]_(1)^(oo) \
+           & = 2 times 1 \
+           & = 2
     $
-    find the value of the constant k. Also find the mean and standard deviation of X],
-)[
-  #answer-box()
-]
+    The variance is:
+    $
+      op("Var")(T) & = E(X^2) - E(X)^2 \
+            E(T^2) & = 2 integral_(1)^(oo) 1/t dif t \
+                   & = 2 lr(ln(t)|)_(1)^(oo) \
+                   & = oo - 0 \
+            E(T)^2 & = 4 \
+      op("Var")(T) & = oo - 4 \
+                   & = oo
+    $
+    Thus the standard deviation:
+    $
+      sigma & = sqrt(op("Var")(T)) \
+            & = sqrt(oo) \
+            & = oo quad "undefined"
+    $
 
-#numed-question(
-  lead: [A continuous r.v X has the PDF given by
-    $
-      f(x) = cases(
-        k(1 + x)",", & -1 <= x < 0,
-        2k(1 - x)",", & 0 <= x <= 1,
-        0",", & "elsewhere"
-      )
-    $
-    find the value of the constant k. Also find the mean and the variance of X],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [A continuous r.v X has the PDF given by
-    $
-      f(x) = cases(
-        e^(-x)",", & "for " x > 0,
-        0",", & "elsewhere"
-      )
-    $
-    find the mean and standard deviation of;],
-)[
-  #sub-question-group()[
-    #sub-question([X], answer: [#answer-box()])
-    #sub-question([$Y = e^(x/2)$], answer: [#answer-box()])
   ]
+]
+
+#numed-question(
+  lead: [
+    An archer shoots an arrow at a target.
+    The distance of the arrow from the centre of the target is a random variable $X$ whose probability density function is given by
+    $
+      f(x) = cases(
+        k(3 + 2x - x^2)"," & "if " x <= 3,
+        0"," & "if " x > 3
+      )
+    $
+    find the value of the constant $k$. Also find the mean and standard deviation of $X$],
+)[
+  #answer-box()[
+    The lower limit of the integral is 0 since distance cannot be negative well displacement can but we're not dealing with vectors here.
+    $
+      k integral_(0)^(3)(3 + 2x - x^2) dif x & = 1 \
+              k [3x + x^2 - x^(3)/3]_(0)^(3) & = 1 \
+                                          9k & = 1 \
+                                           k & = 1/9
+    $
+
+    The mean is:
+    $
+      E(X) & = 1/9 integral_(0)^(3)(3x + 2x^2 - x^3) dif x \
+           & = 1/9 [3/2 x^2 + 2/3 x^3 - 1/4 x^(4)]_(0)^(3) \
+           & = #dec-to-frac(1 / 9 * (3 / 2 * calc.pow(3, 2) + 2 / 3 * calc.pow(3, 3) - 1 / 4 * calc.pow(3, 4)))
+    $
+
+    The variance is:
+    $
+      op("Var")(X) & = E(X^2) - E(X)^2 \
+            E(X^2) & = 1/9 integral_(0)^(3)(3x^2 + 2x^3 - x^4) dif x \
+                   & = 1/9[x^3 + 1/2 x^(4) - 1/5 x^(5)]_(0)^(3) \
+                   & = #dec-to-frac(1 / 9 * (calc.pow(3, 3) + 1 / 2 * calc.pow(3, 4) - 1 / 5 * calc.pow(3, 5))) \
+            E(X)^2 & = 25/16 \
+      op("Var")(X) & = 21/10 - 25/16 \
+                   & = #dec-to-frac(21 / 10 - 25 / 16)
+    $
+    The standard deviation:
+    $
+      sigma & = sqrt(op("Var")(X)) \
+            & = sqrt(43/80) \
+            & = frac(43, #simp-surd(80))
+    $
+  ]
+]
+
+#numed-question(
+  lead: [A continuous real value $X$ has the PDF given by
+    $
+      f(x) = cases(
+        k(1 + x)"," & -1 <= x < 0,
+        2k(1 - x)"," & 0 <= x <= 1,
+        0"," & "elsewhere"
+      )
+    $
+    find the value of the constant $k$. Also find the mean and the variance of $X$],
+)[
+  #answer-box()[
+    $
+      k integral_(-1)^(0)(1 + x) dif x + 2k integral_(0)^(1)(1 - x) dif x & = 1 \
+                          k [x + x^2/2]_(-1)^(0) + 2k [x - x^2/2]_(0)^(1) & = 1 \
+                                                        -(-1 + 1/2) k + k & = 1 \
+                                                                1/2 k + k & = 1 \
+                                                                        k & = 2/3
+    $
+  ]
+]
+
+#numed-question(
+  lead: [A continuous real value X has the PDF given by
+    $
+      f(x) = cases(
+        e^(-x)"," & "for " x > 0,
+        0"," & "elsewhere"
+      )
+    $
+    find the mean and standard deviation of],
+)[
+  #sub-question(
+    [$X$],
+    answer: answer-box()[
+      $
+        E(X) = integral_(0)^(oo) x e^(-x) dif x \
+      $
+      Integrating by parts:
+      $
+        integral u dif v = u v - integral v dif u \
+      $
+      $
+            u & = x     & quad dif v & = e^(-x) dif x \
+        dif u & = dif x &     quad v & = - e^(-x)
+      $
+      Thus:
+      $
+        E(X) & = lr(-x e^(-x)|)_(0)^(oo) - integral_(0)^(oo) - e^(-x) dif x \
+        // Wait a damn minute this looks like Gamma(2)
+             & = Gamma(2) \
+             & = 1! \
+             & = 1
+      $
+
+      The variance is:
+      $
+        op("Var")(X) & = E(X^2) - E(X)^2 \
+              E(X^2) & = integral_(0)^(oo) x^2 e^(-x) dif x \
+                     & = Gamma(3) \
+                     & = 2! \
+                     & = 2 \
+        op("Var")(X) & = 2 - 1 \
+                     & = 1
+      $
+
+      The standard deviation:
+      $
+        sigma & = sqrt(op("Var")(X)) \
+              & = sqrt(1) \
+              & = 1
+      $
+    ],
+  )
+  #sub-question(
+    [$Y = e^(X/2)$],
+    answer: answer-box()[
+
+    ],
+  )
 ]
 
 
