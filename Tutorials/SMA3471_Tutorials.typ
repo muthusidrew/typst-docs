@@ -1,4 +1,5 @@
-#import "assignment-template.typ": *
+#import "@local/assignment-template:0.1.0": *
+#import "@local/calc-helpers:0.2.0": *
 #import "@preview/nth:1.0.1": *
 
 #show: assignment.with(assignment-name: "SMA3471 Tutorial")
@@ -644,6 +645,8 @@
   ]
 ]
 
+#pagebreak()
+
 = Exercise 2
 
 #numed-question(
@@ -851,6 +854,9 @@
     ],
   )
 ]
+
+#pagebreak()
+
 = Exercise 3
 
 #numed-question(
@@ -954,10 +960,11 @@
         1/2 & = 3m^2 - 2m^(3)
       $
       #let sols = solve-cubic(4, -6, 0, 1)
-      The solutions are #fmt(sols.at(0)), #fmt(sols.at(1)) and #fmt(sols.at(2)).
-      The only solution possible for this function without violating Kolmogorov's axioms is #fmt(sols.at(2)). Thus:
+
+      The solutions are #fmt-num(sols.at(0).at("re")), #fmt-num(sols.at(1).at("re")) and #fmt-num(sols.at(2).at("re")).
+      The only solution possible for this function without violating Kolmogorov's axioms is #fmt-num(sols.at(1).at("re")). Thus:
       $
-        m = #fmt(sols.at(2))
+        m = #fmt-num(sols.at(1).at("re"))
       $
     ],
   )
@@ -1083,6 +1090,8 @@
   )
 ]
 
+#pagebreak()
+
 = Exercise 4
 #{
   let xs = (2, 3, 4, 5, 6)
@@ -1124,7 +1133,7 @@
         sigma^2 = "Var"(X) & = sum (x - mu)^2 dot P(X=x) \
                            & = (2 - mean)^2 (0.01) + (3 - mean)^2 (0.25) + (4 - mean)^2 (0.4) \
                            & "   " + (5 - mean)^2 (0.3) + (6 - mean)^2 (0.04) \
-                           & = #fmt(variance) quad (#dec-to-frac(variance))
+                           & = #fmt-num(variance) quad (#dec-to-frac(variance))
       $
     ]
   ]
@@ -1196,7 +1205,7 @@
         The standard deviation:
         $
           sigma & = sqrt(sum (x - mu)^2 dot P(X = x)) \
-                & = #fmt(std-dev)
+                & = #fmt-num(std-dev)
         $
       ],
     )
@@ -1209,8 +1218,8 @@
                   & = 5(mean) - 10 \
                   & = #mean-y \
           sigma_Y & = |5|sigma_X \
-                  & = 5(#fmt(std-dev)) \
-                  & approx #fmt(std-dev-y)
+                  & = 5(#fmt-num(std-dev)) \
+                  & approx #fmt-num(std-dev-y)
         $
       ],
     )
@@ -1270,7 +1279,7 @@
                     & = 10(mean) + 25 \
                     & = #mean-y \
           sigma_Y^2 & = 10^2 sigma^2 \
-                    & approx #fmt(variance-y)
+                    & approx #fmt-num(variance-y)
         $
       ],
     )
@@ -1304,12 +1313,12 @@
       The mean is:
       $
         mu & = sum [x dot P(X = x)] \
-           & = #fmt(mean)
+           & = #fmt-num(mean)
       $
       The variance is:
       $
         sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
-                & = #fmt(variance)
+                & = #fmt-num(variance)
       $
 
     ]
@@ -1356,7 +1365,7 @@
       $
         sigma^2 & = sum [(z - mu)^2 dot P(Z = z)] \
                 & = #dec-to-frac(variance) \
-                & = #fmt(variance)
+                & = #fmt-num(variance)
       $
     ]
 
@@ -1394,13 +1403,13 @@
       $
         E(x) & = sum [m dot P(M = m)] \
              & = #dec-to-frac(mean) \
-             & = #fmt(mean)
+             & = #fmt-num(mean)
       $
       The variance is:
       $
         op("Var")(x) & = sum [(m - mu)^2 dot P(M = m)] \
                      & = #dec-to-frac(variance) \
-                     & = #fmt(variance)
+                     & = #fmt-num(variance)
       $
     ]
   ]
@@ -1435,12 +1444,12 @@
       The mean is:
       $
         mu & = sum [y dot P(Y = y)] \
-           & = #fmt(mean)
+           & = #fmt-num(mean)
       $
       The variance is:
       $
         sigma^2 & = sum [(y - mu)^2 dot P(Y = y)] \
-                & = #fmt(variance)
+                & = #fmt-num(variance)
       $
     ]
   ]
@@ -1479,12 +1488,12 @@
       The mean is:
       $
         mu & = sum [x dot P(X = x)] \
-           & = #fmt(mean)
+           & = #fmt-num(mean)
       $
       The variance is:
       $
         sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
-                & = #fmt(variance)
+                & = #fmt-num(variance)
       $
     ]
   ]
@@ -1522,12 +1531,12 @@
       The mean is:
       $
         mu & = sum [x dot P(X = x)] \
-           & = #fmt(mean)
+           & = #fmt-num(mean)
       $
       The variance is:
       $
         sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
-                & = #fmt(variance)
+                & = #fmt-num(variance)
       $
     ]
   ]
@@ -1625,12 +1634,12 @@
         The mean is:
         $
           mu & = sum [x dot P(X = x)] \
-             & = #fmt(mean)
+             & = #fmt-num(mean)
         $
         The variance is:
         $
           sigma^2 & = sum [(x - mu)^2 dot P(X = x)] \
-                  & = #fmt(variance)
+                  & = #fmt-num(variance)
         $
       ],
     )
@@ -1674,7 +1683,7 @@
         E(R) & = 1/8 integral_(0)^(4) r^2 dif r \
              & = 1/8 times 64/3 \
              & = 8/3 \
-             & = #fmt(8 / 3)
+             & = #fmt-num(8 / 3)
       $
     ],
   )
@@ -1722,7 +1731,7 @@
         E(R) & = 1/5 integral_(0)^(10) (m - m^2/10) dif m \
              & = 1/5 [m^2/2 - m^(3)/30]_(0)^(10) \
              & = #simp-frac(50, 3 * 5) \
-             & = #fmt(50 / 15)
+             & = #fmt-num(50 / 15)
       $
     ],
   )
@@ -1738,7 +1747,7 @@
               E(M)^2 & = 100/9 \
         op("Var")(M) & = 50/3 - 100/9 \
                      & = #dec-to-frac(50 / 3 - 100 / 9) \
-                     & = #fmt(50 / 3 - 100 / 9)
+                     & = #fmt-num(50 / 3 - 100 / 9)
       $
     ],
   )
@@ -1952,73 +1961,290 @@
   #sub-question(
     [$Y = e^(X/2)$],
     answer: answer-box()[
-
+      Invoking the law of the unconcious statistician:
+      $
+        E(Y) & = integral_(0)^(oo) e^(x/2) e^(-x) dif x \
+             & = [frac(-e^(x/2), -1/2)]_(0)^(oo) \
+             & = 0 + 2 \
+             & = 2
+      $
+      $
+         sigma & = sqrt(E(Y^2) - E(Y)^2) \
+        E(Y^2) & = integral_(0)^(oo) e^(x) e^(-x) dif x \
+               & = oo \
+         sigma & = sqrt(oo - 4) quad "undefined" \
+      $
     ],
   )
 ]
 
 
+#pagebreak()
+
 = Exercise 5
 
-#numed-question(
-  lead: [The annual salaries of employees in a large company are approximately normally distributed with a mean of \$50,000 and a standard deviation of \$10,000. If a random sample of 50 employees is taken what is the probability that their average salary is;],
-)[
-  #sub-question([less than \$45,000?], answer: [#answer-box()])
-  #sub-question([between \$45,000 and \$65,000?], answer: [#answer-box()])
-  #sub-question([more than \$70,000], answer: [#answer-box()])
-]
-#numed-question(
-  lead: [Library usually has 13% of its books checked out. Find the probability that in a sample of 588 books greater than 14% are checked out. ANS = 0.2358],
-)[
-  #answer-box()
-]
+#{
+  let sx = 10000 / calc.sqrt(50)
+  let za = (45000 - 50000) / (10000 / calc.sqrt(50))
+  let zb = (65000 - 50000) / (10000 / calc.sqrt(50))
+  let zc = (70000 - 50000) / (10000 / calc.sqrt(50))
+  numed-question(
+    lead: [
+      The annual salaries of employees in a large company are approximately normally distributed with a mean of \$50,000 and a standard deviation of \$10,000.
+      If a random sample of 50 employees is taken what is the probability that their average salary is;
+    ],
+  )[
+    #sub-question(
+      [less than \$45,000?],
+      answer: answer-box()[
+        The standard error for this sample is:
+        $
+          sigma_(overline(x)) & = sigma/sqrt(n) \
+                              & = frac(10000, sqrt(50)) \
+        $
+        The $Z$ score for $n = 50$:
+        $
+          z_(a) & = frac(45000 - 50000, 10000 / sqrt(50)) \
+                & approx #fmt-num(za)
+        $
+        Using the Abramowitz approximation:
+        $
+          P(Z < #fmt-num(za)) & = 1 - P(Z < #fmt-num(-za)) \
+                              & = #fmt-num(norm-cdf(-5000 / (10000 / calc.sqrt(50))))
+        $
+      ],
+    )
 
-#numed-question(
-  lead: [The length of similar components produced by a company are approximated by a normal distribution model with a mean of 5 cm and a standard deviation of 0.02 cm.],
-)[
-  #sub-question-group()[
+    #sub-question(
+      [between \$45,000 and \$65,000?],
+      answer: answer-box()[
+        $
+          z_(b) & = frac(65000 - 50000, 10000 / sqrt(50)) \
+                & approx #fmt-num(zb)
+        $
+        $
+          P(z_(a) < Z < z_(b)) & = P(Z < z_(b)) - P(Z < z_(a)) \
+                               & = P(Z < #fmt-num(zb)) - 1 + P(Z < #fmt-num(-za)) \
+                               & = #fmt-num(norm-cdf(zb) - 1 + norm-cdf(-za))
+        $
+      ],
+    )
+
+    #sub-question(
+      [more than \$70,000],
+      answer: answer-box()[
+        $
+          z_(c) & = frac(70000 - 50000, 10000 / sqrt(50)) \
+                & approx #fmt-num(zc)
+        $
+        $
+          P(Z > z_(c)) & = 1 - P(Z < z_(c)) \
+                       & = #fmt-num(1 - norm-cdf(zc))
+        $
+      ],
+    )
+  ]
+}
+
+#{
+  let p = 0.13
+  let sp = calc.sqrt((p * (1 - p)) / 588)
+  let za = (0.14 - p) / sp
+  numed-question(
+    lead: [
+      Library usually has 13% of its books checked out.
+      Find the probability that in a sample of 588 books greater than 14% are checked out.
+    ],
+  )[
+    #answer-box()[
+      The standard deviation for this sample is given as:
+      $
+        sigma_(hat(p)) & = sqrt(frac(p(1 - p), n)) \
+                       & = sqrt(frac(#p times (1 - #p), 588)) \
+                       & = #fmt-num(sp)
+      $
+      The $Z$ score is:
+      $
+        z_(a) & = frac(0.14 - #p, #fmt-num(sp)) \
+              & = #fmt-num(za)
+      $
+      Thus:
+      $
+        P(Z > #fmt-num(za)) & = 1 - P(Z < #fmt-num(za)) \
+                            & = #fmt-num(1 - norm-cdf(za))
+      $
+    ]
+  ]
+}
+
+#{
+  let mean = 5
+  let std = 0.02
+  let za = (4.98 - mean) / std
+  let zb = (5.02 - mean) / std
+  let sx = std / 5
+  let zc = (4.96 - mean) / sx
+  let zd = (5.04 - mean) / sx
+  numed-question(
+    lead: [The length of similar components produced by a company are approximated by a normal distribution model with a mean of 5 cm and a standard deviation of 0.02 cm.],
+  )[
     #sub-question(
       [If a component is chosen at random what is the probability that the length of this component is between 4.98 and 5.02 cm?],
-      answer: [#answer-box()],
+      answer: answer-box()[
+        The $Z$ scores are:
+        $
+          z_(a) & = frac(4.98 - #fmt-num(mean), #fmt-num(std)) \
+                & = #fmt-num(za) \
+          z_(b) & = frac(5.02 - #fmt-num(mean), #fmt-num(std)) \
+                & = #fmt-num(zb)
+        $
+
+        Thus:
+        $
+          P(#fmt-num(za)< Z < #fmt-num(zb)) & = P(Z < #fmt-num(zb)) - P(Z < #fmt-num(za)) \
+                                            & = #fmt-num(norm-cdf(zb) - 1 + norm-cdf(-za))
+        $
+      ],
+    )
+
+    #sub-question(
+      [What is the probability that the average length of a sample of 25 component is between 4.96 and 5.04 cm?],
+      answer: answer-box()[
+        The standard error for this sample is:
+        $
+          sigma_(overline(x)) & = frac(sigma, sqrt(n)) \
+                              & = sx
+        $
+
+        The $Z$ scores for this sample is:
+        $
+          z_(c) & = frac(4.96 - #fmt-num(mean), #fmt-num(sx)) \
+                & = #fmt-num(zc) \
+          z_(d) & = frac(5.04 - #fmt-num(mean), #fmt-num(sx)) \
+                & = #fmt-num(zd)
+        $
+        Thus:
+        $
+          P(#fmt-num(zc)< Z < #fmt-num(zd)) & = P(Z < #fmt-num(zd)) - P(Z < #fmt-num(zc)) \
+                                            & = #fmt-num(norm-cdf(zd) - 1 + norm-cdf(-zc))
+        $
+      ],
+    )
+  ]
+}
+
+#{
+  let mean = 12
+  let std = 2
+  let sx = std / 2
+  let za = (10.5 - mean) / sx
+  let zb = (11 - mean) / sx
+  let zc = (13 - mean) / sx
+  numed-question(
+    lead: [The length of life of an instrument produced by a machine has a normal distribution with a mean of 12 months and standard deviation of 2 months. Find the probability that in a random sample of 4 instrument produced by this machine, the average length of life],
+  )[
+    #sub-question(
+      [less than 10.5 months.],
+      answer: answer-box()[
+        The standard error for this sample is:
+        $
+          sigma_(overline(x)) & = frac(sigma, sqrt(n)) \
+                              & = sx
+        $
+        The $Z$ score for this sample is:
+        $
+          z_(a) & = frac(10.5 - #fmt-num(mean), #fmt-num(sx)) \
+                & = #fmt-num(za) \
+        $
+        Thus:
+        $
+          P(Z < #fmt-num(za)) & = 1 - P(Z < #fmt-num(-za)) \
+                              & = #fmt-num(1 - norm-cdf(-za))
+        $
+      ],
     )
     #sub-question(
-      [what is the probability that the average length of a sample of 25 component is between 4.96 and 5.04 cm?],
-      answer: [#answer-box()],
+      [between 11 and 13 months.],
+      answer: answer-box()[
+        The $Z$ scores for this sample are:
+        $
+          z_(b) & = frac(11 - #fmt-num(mean), #fmt-num(sx)) \
+                & = #fmt-num(zb) \
+          z_(c) & = frac(13 - #fmt-num(mean), #fmt-num(sx)) \
+                & = #fmt-num(zc)
+        $
+        Thus:
+        $
+          P(#fmt-num(zb)< Z < #fmt-num(zc)) & = P(Z < #fmt-num(zc)) - P(Z < #fmt-num(zb)) \
+                                            & = #fmt-num(norm-cdf(zc) - 1 + norm-cdf(-zb))
+        $
+      ],
     )
   ]
-]
+}
 
-#numed-question(
-  lead: [The length of life of an instrument produced by a machine has a normal distribution with a mean of 12 months and standard deviation of 2 months. Find the probability that in a random sample of 4 instrument produced by this machine, the average length of life],
-)[
-  #sub-question-group()[
-    #sub-question([less than 10.5 months.], answer: [#answer-box()])
-    #sub-question([ between 11 and 13 months.], answer: [#answer-box()])
+#{
+  let mean = 20
+  let std = 2
+  let za = (19.5 - mean) / std
+  let zb = (20 - mean) / std
+  let zc = (22 - mean) / std
+  numed-question(
+    lead: [
+      The time taken to assemble a car in a certain plant is a random variable having a normal distribution with a mean of 20 hours and a standard deviation of 2 hours.
+      What is the probability that a car can be assembled at this plant in a period of time
+    ],
+  )[
+    #sub-question(
+      [less than 19.5 hours?],
+      answer: answer-box()[
+        The $Z$ score is:
+        $
+          z_(a) & = frac(19.5 - #fmt-num(mean), #fmt-num(std)) \
+                & = #fmt-num(za) \
+        $
+        Thus:
+        $
+          P(Z < #fmt-num(za)) & = 1 - P(Z < #fmt-num(-za)) \
+                              & = #fmt-num(1 - norm-cdf(-za))
+        $
+      ],
+    )
+    #sub-question(
+      [between 20 and 22 hours?],
+      answer: answer-box()[
+        The $Z$ scores are:
+        $
+          z_(b) & = frac(20 - #fmt-num(mean), #fmt-num(std)) \
+                & = #fmt-num(zb) \
+          z_(c) & = frac(22 - #fmt-num(mean), #fmt-num(std)) \
+                & = #fmt-num(zc)
+        $
+        Thus:
+        $
+          P(#fmt-num(zb)< Z < #fmt-num(zc)) & = P(Z < #fmt-num(zc)) - P(Z < #fmt-num(zb)) \
+                                            & = #fmt-num(norm-cdf(zc) - 1 + norm-cdf(-zb))
+        $
+      ],
+    )
   ]
-]
-
-#numed-question(
-  lead: [The time taken to assemble a car in a certain plant is a random variable having a normal distribution of 20 hours and a standard deviation of 2 hours. What is the probability that a car can be assembled at this plant in a period of time],
-)[
-  #sub-question-group()[
-    #sub-question([less than 19.5 hours?], answer: [#answer-box()])
-    #sub-question([between 20 and 22 hours?], answer: [#answer-box()])
-  ]
-]
-
+}
 
 #pagebreak()
 
 = Exercise 6
 
 #numed-question(
-  lead: [Suppose $X tilde N(130, 25)$. Find;],
+  lead: [Suppose $X tilde N(130, 25)$. Find],
 )[
-  #sub-question-group()[
-    #sub-question([$P(X < 140)$], answer: [#answer-box()])
-    #sub-question([$P(X > 120)$], answer: [#answer-box()])
-    #sub-question([$P(130 < X < 135)$], answer: [#answer-box()])
-  ]
+  #sub-question(
+    [$P(X < 140)$],
+    answer: answer-box()[
+
+    ],
+  )
+  #sub-question([$P(X > 120)$], answer: [#answer-box()])
+  #sub-question([$P(130 < X < 135)$], answer: [#answer-box()])
 ]
 
 #numed-question(
