@@ -1,6 +1,8 @@
 #import "@local/assignment-template:0.1.0": *
-#import "@local/calc-helpers:0.2.0": *
+#import "@local/calc-helpers:0.3.0": *
 #import "@preview/nth:1.0.1": *
+#import "@preview/cetz:0.5.1": canvas, draw
+#import "@preview/cetz-plot:0.1.4": plot
 
 #show: assignment.with(assignment-name: "SMA3471 Tutorial")
 
@@ -10,11 +12,11 @@
   lead: [A die is loaded such that the probability of a face showing up is proportional to the face number. Determine the probability of each sample point.],
 )[
   #answer-box()[
-    Since the probability of a face showing up is propotional to the face number:
+    Since the probability of a face showing up is proportional to the face number:
     $
       P(X = x) = k times x
     $
-    From Asimov's axioms we know that the sum probability of all possibilities is 1. Hence:
+    From Kolmogorov's axioms we know that the sum probability of all possibilities is 1. Hence:
     $
       P(1) + P(2) + P(3) + P(4) + P(5) + P(6) & = 1 \
                      k(1 + 2 + 3 + 4 + 5 + 6) & = 1
@@ -35,14 +37,16 @@
 ]
 
 #numed-question(
-  lead: [Roll a fair die and let X be the square of the score that shows up. Write down the probability distribution of X hence compute:],
+  lead: [
+    Roll a fair die and let $X$ be the square of the score that shows up.
+    Write down the probability distribution of $X$ hence compute:
+  ],
 )[
   #answer-box()[
     #align(center)[
       #table(
         columns: (auto, auto, auto, auto, auto, auto, auto),
-        $x$, "1", "2", "3", "4", "5", "6",
-        $x^2$, "1", "4", "9", "16", "25", "36",
+        $x$, "1", "4", "9", "16", "25", "36",
         $P(X = x)$, $1/6$, $1/6$, $1/6$, $1/6$, $1/6$, $1/6$,
       )
     ]
@@ -53,7 +57,7 @@
     answer: answer-box()[
       From the above table we see
       $
-        P(X < 15) & = P(1) + P(2) + P(3) \
+        P(X < 15) & = P(1) + P(4) + P(9) \
                   & = 1/6 times 3 \
                   & = 1/2
       $
@@ -64,7 +68,7 @@
     [$P(3 < X < 30)$],
     answer: answer-box()[
       $
-        P(3 < X < 15) & = P(2) + P(3) + P(4) + P(5) \
+        P(3 < X < 30) & = P(4) + P(9) + P(16) + P(25) \
                       & = 1/6 times 4 \
                       & = 2/3
       $
@@ -165,7 +169,7 @@
 // Question 5
 #numed-question(
   lead: [
-    A fair coin is flip until a head appears.
+    A fair coin is flipped until a head appears.
     Let N represent the number of tosses required to realize a head.
     Find:
   ],
@@ -221,20 +225,20 @@
     answer: answer-box()[
       From Kolmogorov's axioms:
       $
-             sum_(y=1)^(oo) P(Y=y) & = 1 \
-         sum_(y=1)^(oo) c(3/4)^(y) & = 1 \
-        c sum_(y=1)^(oo) (3/4)^(y) & = 1 \
+             sum_(y=0)^(oo) P(Y=y) & = 1 \
+         sum_(y=0)^(oo) c(3/4)^(y) & = 1 \
+        c sum_(y=0)^(oo) (3/4)^(y) & = 1 \
       $
 
       The above summation is an infinite geometric series of the form:
       $
-        sum_(y=1)^(oo) r^(y)
+        sum_(y=0)^(oo) r^(y)
       $
       where $r = 3/4$.
 
       Since $|r| < 1$ the series converges to $frac(1, 1 - r)$:
       $
-        sum_(y=1)^(oo) (3/4)^(y) & = frac(1, 1 - 3/4) \
+        sum_(y=0)^(oo) (3/4)^(y) & = frac(1, 1 - 3/4) \
                                  & = 1 / 0.25 \
                                  & = 4
       $
@@ -244,7 +248,7 @@
   )
 
   #sub-question(
-    [$P(X < 3)$],
+    [$P(Y < 3)$],
     answer: answer-box()[
       $
         1/4[1 + 3/4 + 9/16] \
@@ -254,7 +258,7 @@
   )
 
   #sub-question(
-    [$P(X gt.eq 3)$],
+    [$P(Y gt.eq 3)$],
     answer: answer-box()[
       We use complements rule:
       $
@@ -315,7 +319,7 @@
         )
       ]
       $
-        P(X = x) = 1/6
+        P(X = x) = 1/5
       $
     ],
   )
@@ -343,7 +347,7 @@
     [$f(x) = c x^2$ for $x = 0, 1, 2, ..., k$],
     answer: answer-box()[
       $
-                      c sum_(x=1)^(5) x^2 & = 1 \
+                      c sum_(x=0)^(k) x^2 & = 1 \
         c dot (frac(k(k + 1)(2k + 1), 6)) & = 1 \
                                         c & = frac(6, k(k + 1)(2k + 1))
       $
@@ -388,7 +392,7 @@
         )
       ]
       $
-        P(X = x) = (x - 2)/2
+        P(X = x) = (x - 2)/5
       $
       The above is an invalid PMF since the $P(1) = -0.2$ and $P(2) = 0$
     ],
@@ -437,7 +441,7 @@
     [$f(x) = c x binom(5, x)$ for $x = 1, 2, 3$],
     answer: answer-box()[
       $
-                                                        c sum_(x=1)^(3) frac(5!, (x - 1)(5 - x)!) & = 1 \
+                              c sum_(x=1)^(3) (cancel(frac(x, x)) dot frac(5!, (x - 1)!(5 - x)!)) & = 1 \
         c dot #(range(1, 4).map(x => calc.fact(5) / (calc.fact(x - 1) * calc.fact(5 - x))).sum()) & = 1 \
                                                                                                 c & = 1/55
       $
@@ -492,7 +496,7 @@
   #sub-question(
     [For 3 independent tosses of the coin find the PMF of the total number of heads realized and the probability of realizing at most 2 heads.],
     answer: answer-box()[
-      Take $p$ as the probality we realize head /* manifesting (I may need help)*/.
+      Take $p$ as the probability we realize head /* manifesting (I may need help)*/.
       $p/3 + p = 1$ hence $p = 3/4$.
       For 3 independent tosses the are four possible counts for head: 0,1,2,3
       #{
@@ -961,10 +965,10 @@
       $
       #let sols = solve-cubic(4, -6, 0, 1)
 
-      The solutions are #fmt-num(sols.at(0).at("re")), #fmt-num(sols.at(1).at("re")) and #fmt-num(sols.at(2).at("re")).
-      The only solution possible for this function without violating Kolmogorov's axioms is #fmt-num(sols.at(1).at("re")). Thus:
+      The solutions are #r-show(sols.at(0).at("re")), #r-show(sols.at(1).at("re")) and #r-show(sols.at(2).at("re")).
+      The only solution possible for this function without violating Kolmogorov's axioms is #r-show(sols.at(1).at("re")). Thus:
       $
-        m = #fmt-num(sols.at(1).at("re"))
+        m = #r-show(sols.at(1).at("re"))
       $
     ],
   )
@@ -1014,7 +1018,7 @@
         "0," & "elsewhere"
       )
     $,
-    answer: answer-box()[,
+    answer: answer-box()[
       $
         F(x) & = integral_(0)^(x) t/2 dif t                  && quad "for " 0 lt.eq x lt 1 \
              & = x^2/4 \
@@ -1077,14 +1081,23 @@
         f(y) & = frac(dif, dif t) (1 - 9/t^(3)) && quad "for " y gt 3 \
              & = 27/y^4
       $
+      The CDF $F(y)$ has a jump discontinuity at $y = 3$ of size $2/3$, indicating a discrete probability mass of $P(Y = 3) = 2/3$. For $y > 3$, the distribution is continuous.
 
-      Thus:
+      To express this rigorously as a single probability density function, we use the Dirac delta function $delta$ to capture the discrete mass:
       $
         f(y) = cases(
           0 & ", " y < 3,
-          2/3 & ", " y = 3,
-          27/y^(4) & ", " y > 3
+          2/3 delta(y - 3) + 27/y^(4) & ", " y gt.eq 3
         )
+      $
+
+      To verify this, integrating this PDF recovers the CDF:
+      $
+        F(y) & = integral_(-oo)^(y) f(t) dif t \
+             & = 2/3 + integral_(3)^(y) 27/t^(4) dif t \
+             & = 2/3 + [-9/t^(3)]_(3)^(y) \
+             & = 2/3 - 9/y^(3) + 9/27 \
+             & = 1 - 9/y^(3)
       $
     ],
   )
@@ -1133,7 +1146,7 @@
         sigma^2 = "Var"(X) & = sum (x - mu)^2 dot P(X=x) \
                            & = (2 - mean)^2 (0.01) + (3 - mean)^2 (0.25) + (4 - mean)^2 (0.4) \
                            & "   " + (5 - mean)^2 (0.3) + (6 - mean)^2 (0.04) \
-                           & = #fmt-num(variance) quad (#dec-to-frac(variance))
+                           & = #fmt-num(variance)
       $
     ]
   ]
@@ -1251,7 +1264,7 @@
     #answer-box()[
       $
         d & = frac(1 - 0.4, 3) \
-          & = #d
+          & = #fmt-num(d)
       $
     ]
     #sub-question(
@@ -1879,7 +1892,7 @@
     $
       sigma & = sqrt(op("Var")(X)) \
             & = sqrt(43/80) \
-            & = frac(43, #simp-surd(80))
+            & = #simp-surd(43, d: 80)
     $
   ]
 ]
@@ -1903,9 +1916,29 @@
                                                                 1/2 k + k & = 1 \
                                                                         k & = 2/3
     $
+    The mean is:
+    $
+      E(X) & = 2/3 integral_(-1)^(0)(x + x^2) dif x + 4/3 integral_(0)^(1)(x - x^2) dif x \
+           & = 2/3 [x^2/2 + x^3/3]_(-1)^(0) + 4/3 [x^2/2 - x^3/3]_(0)^(1) \
+           & = 2/3 [-(1/2 -1/3)] + 4/3[1/2 - 1/3] \
+           & = - 1/9 + 2/9 \
+           & = 1/9
+    $
+
+    The variance is:
+    $
+      op("Var")(X) & = E(X^2) - E(X)^2 \
+            E(X^2) & = 2/3 integral_(-1)^(0)(x^2 + x^3) dif x + 4/3 integral_(0)^(1)(x^2 - x^3) dif x \
+                   & = 2/3 [x^3/3 + x^4/4]_(-1)^(0) + 4/3 [x^3/3 - x^4/4]_(0)^(1) \
+                   & = 2/3 [-(-1/3 + 1/4)] + 4/3[1/3 - 1/4] \
+                   & = 1/18 + 1/9 \
+                   & = 1/6 \
+            E(X)^2 & = 1/81 \
+      op("Var")(X) & = 1/6 - 1/81 \
+                   & = #dec-to-frac(1 / 6 - 1 / 81)
+    $
   ]
 ]
-
 #numed-question(
   lead: [A continuous real value X has the PDF given by
     $
@@ -1982,7 +2015,8 @@
 #pagebreak()
 
 = Exercise 5
-
+I did not use the tables for this section instead the values were computed using the Abramowitz approximation so any slight discrepancy is expected.
+However I still used the four rules she gave since we'll be using tables ranging from $0 lt.eq Z lt.eq 3.9$. Nonetheless still computed CDF values for $Z$ scores greater than 3.9 but due to rounding their actual values are inconsequential.
 #{
   let sx = 10000 / calc.sqrt(50)
   let za = (45000 - 50000) / (10000 / calc.sqrt(50))
@@ -2007,7 +2041,6 @@
           z_(a) & = frac(45000 - 50000, 10000 / sqrt(50)) \
                 & approx #fmt-num(za)
         $
-        Using the Abramowitz approximation:
         $
           P(Z < #fmt-num(za)) & = 1 - P(Z < #fmt-num(-za)) \
                               & = #fmt-num(norm-cdf(-5000 / (10000 / calc.sqrt(50))))
@@ -2234,71 +2267,331 @@
 
 = Exercise 6
 
-#numed-question(
-  lead: [Suppose $X tilde N(130, 25)$. Find],
-)[
-  #sub-question(
-    [$P(X < 140)$],
-    answer: answer-box()[
+#{
+  let mean = 130
+  let std = 5
+  let variance = std * std
+  let za = (140 - mean) / std
+  let zb = (120 - mean) / std
+  let zc = (130 - mean) / std
+  let zd = (135 - mean) / std
+  numed-question(
+    lead: [Suppose $X tilde N(mean, variance)$. Find],
+  )[
+    #sub-question(
+      [$P(X < 140)$],
+      answer: answer-box()[
+        $
+          P(X < 140) & = P(Z < za) \
+                     & = #fmt-num(norm-cdf(za))
+        $
+      ],
+    )
+    #sub-question(
+      [$P(X > 120)$],
+      answer: answer-box()[
+        $
+          P(X > 120) & = P(Z > zb) \
+                     & = 1 - P(Z < zb) \
+                     & = 1 - 1 + P(Z < #fmt-num(-zb)) \
+                     & = #fmt-num(norm-cdf(-zb)) \
+        $
+      ],
+    )
+    #sub-question(
+      [$P(130 < X < 135)$],
+      answer: answer-box()[
+        $
+          P(130 < X < 135) & = P(zc < Z < zd) \
+                           & = P(Z < zd) - P(Z < zc) \
+                           & = #fmt-num(norm-cdf(zd) - norm-cdf(zc))
+        $
+      ],
+    )
+  ]
+}
 
+#{
+  let mean = 500
+  let std = 100
+  let variance = std * std
+  let za = (400 - mean) / std
+  let zb = (620 - mean) / std
+  let perc90 = norm-inv(0.9)
+  let perc25 = norm-inv(0.25)
+  let perc75 = norm-inv(0.75)
+  let x25 = perc25 * std + mean
+  let x75 = perc75 * std + mean
+  let f(x) = norm-pdf(x, mean: mean, std: std)
+  numed-question(
+    lead: [The random variable $X$ is normally distributed with mean 500 and standard deviation 100. Find;],
+  )[
+    #sub-question(
+      [$P(X < 400)$],
+      answer: answer-box()[
+        $
+          P(X < 400) & = P(Z < za) \
+                     & = 1 - P(Z < #fmt-num(-za)) \
+                     & = #fmt-num(1 - norm-cdf(-za))
+        $
+      ],
+    )
+    #sub-question(
+      [$P(X > 620)$],
+      answer: answer-box()[
+        $
+          P(X > 620) & = P(Z > zb) \
+                     & = 1 - P(Z < #fmt-num(zb)) \
+                     & = #fmt-num(1 - norm-cdf(zb))
+        $
+      ],
+    )
+    #sub-question(
+      [the $90^"th"$ percentile],
+      answer: answer-box()[
+        The  $Z$ score for the 90th percentile is $#fmt-num(perc90)$.
+        To find the value of $X$
+        $
+          X & = (Z times sigma) + mu \
+            & = #fmt-num(perc90 * std + mean)
+        $
+      ],
+    )
+    #sub-question(
+      [the lower and upper quartiles. Use graphs with labels to illustrate your answers.],
+      answer: answer-box()[
+        The $Z$ scores for these quartiles are #fmt-num(perc25) and #fmt-num(perc75).
+        Converting these to $X$:
+        $
+          X_(25) & = #fmt-num(x25) \
+          X_(75) & = #fmt-num(x75)
+        $
+        #align(center)[
+          #figure(
+            canvas({
+              import draw: *
+              plot.plot(
+                size: (7, 7),
+                x-min: 100,
+                x-max: 900,
+                y-min: 0,
+                y-max: 0.005,
+                y-format: "sci",
+                // tick-step: 0.2,
+                x-tick-step: 100,
+                // x-minor-tick-step: 0.05,
+                // y-minor-tick-step: 0.05,
+                x-grid: "both",
+                y-grid: "both",
+                x-label: [$X$],
+                y-label: [Probability Density],
+                {
+                  plot.add(
+                    domain: (100, 900),
+                    x => (f(x)),
+                    samples: 100,
+                    label: "Probability Distribution",
+                  )
+                  // Shade Lower Quartile (X < X25)
+                  plot.add-fill-between(
+                    domain: (100, x25),
+                    f,
+                    x => 0,
+                    style: (fill: green.transparentize(75%), stroke: none),
+                    label: "Lower Quartile (25%)",
+                  )
+
+                  // Shade Upper Quartile (X > X75)
+                  plot.add-fill-between(
+                    domain: (x75, 900),
+                    f,
+                    x => 0,
+                    style: (fill: red.transparentize(75%), stroke: none),
+                    label: "Upper Quartile (75%)",
+                  )
+                },
+              )
+            }),
+          )
+        ]
+      ],
+    )
+  ]
+}
+
+#numed-question(
+  lead: [
+    A radar unit is used to measure speeds of cars on a motorway.
+    The speeds are normally distributed with a mean of 90 km/hr and a standard deviation of 10 km/hr.
+    What is the probability that a car picked at random is travelling at more than 100 km/hr?
+  ],
+)[
+  #answer-box()[
+    $
+      P(X > 100) & = P(Z > #fmt-num((100 - 90) / 10)) \
+                 & = 1 - P(Z < #fmt-num((100 - 90) / 10)) \
+                 & = 1 - #fmt-num(norm-cdf((100 - 90) / 10)) \
+                 & = #fmt-num(1 - norm-cdf((100 - 90) / 10))
+    $
+  ]
+]
+
+#{
+  let za = 0
+  let zb = (70 - 50) / 15
+  numed-question(
+    lead: [
+      For a certain type of computers, the length of time between charges of the battery is normally distributed with a mean of 50 hours and a standard deviation of 15 hours.
+      John owns one of these computers and wants to know the probability that the length of time will be between 50 and 70 hours
     ],
-  )
-  #sub-question([$P(X > 120)$], answer: [#answer-box()])
-  #sub-question([$P(130 < X < 135)$], answer: [#answer-box()])
-]
+  )[
+    #answer-box()[
+      $
+        P(50 lt.eq X lt.eq 70) & = P(za lt.eq Z lt.eq #fmt-num(zb)) \
+                               & = P(Z < #fmt-num(zb)) - P(Z < za) \
+                               & = #fmt-num(norm-cdf(zb)) - #fmt-num(norm-cdf(za)) \
+                               & = #fmt-num(norm-cdf(zb) - norm-cdf(za)) \
+      $
+
+    ]
+  ]
+}
 
 #numed-question(
-  lead: [The random variable X is normally distributed with mean 500 and standard deviation 100. Find;],
+  lead: [
+    Entry to a certain University is determined by a national test.
+    The scores on this test are normally distributed with a mean of 500 and a standard deviation of 100.
+    Tom wants to be admitted to this university and he knows that he must score better than at least 70% of the students who took the test.
+    Tom takes the test and scores 585. Will he be admitted to this university?
+  ],
 )[
-  #sub-question([$P(X < 400)$], answer: [#answer-box()])
-  #sub-question([$P(X > 620)$], answer: [#answer-box()])
-  #sub-question([the $90^"th"$ percentile], answer: [#answer-box()])
-  #sub-question(
-    [the lower and upper quartiles. Use graphs with labels to illustrate your answers.],
-    answer: [#answer-box()],
-  )
+  #answer-box()[
+    Tom need to be above the 70th percentile which has the $Z$ score #fmt-num(norm-inv(0.7)).
+    $X$ is:
+    $
+      X_(70) & = #fmt-num(norm-inv(0.7)) times 100 + 500 \
+             & = #fmt-num(norm-inv(0.7) * 100 + 500)
+    $
+
+    Tom will be admitted since his score is higher than this.
+  ]
 ]
 
-#numed-question(
-  lead: [A radar unit is used to measure speeds of cars on a motorway. The speeds are normally distributed with a mean of 90 km/hr and a standard deviation of 10 km/hr. What is the probability that a car picked at random is travelling at more than 100 km/hr?],
-)[
-  #answer-box()
-]
+#{
+  let mean = 70
+  let std = 10
+  let za = (80 - mean) / std
+  let zb = (60 - mean) / std
+  numed-question(
+    lead: [
+      A large group of students took a test in Physics and the final grades have a mean of 70 and a standard deviation of 10.
+      If we can approximate the distribution of these grades by a normal distribution, what percent of the student;
+    ],
+  )[
+    #sub-question(
+      [scored higher than 80?],
+      answer: answer-box()[
+        $
+          P(X > 80) & = P(Z > za) \
+                    & = 1 - P(Z < za) \
+                    & = #fmt-num(1 - norm-cdf(za))
+        $
+        #fmt-num(100 * (1 - norm-cdf(za)), d: 2)% of students scored higher than 80
+      ],
+    )
+    #sub-question(
+      [should pass the test (grades $gt.eq 60$)?],
+      answer: answer-box()[
+        $
+          P(X > 60) & = P(Z > zb) \
+                    & = 1 - P(Z < zb) \
+                    & = 1 - 1 + P(Z < #fmt-num(-zb)) \
+                    & = #fmt-num(norm-cdf(-zb))
+        $
+        #fmt-num(100 * (norm-cdf(-zb)), d: 2)% of students should pass
+      ],
+    )
+    #sub-question(
+      [should fail the test (grades $< 60$)?],
+      answer: answer-box()[
+        $
+          P(X < 60) & = P(Z < zb) \
+                    & = 1 - P(Z < #fmt-num(-zb)) \
+                    & = #fmt-num(1 - norm-cdf(-zb))
+        $
+        #fmt-num(100 * (1 - norm-cdf(-zb)), d: 2)% of students should fail
+      ],
+    )
+  ]
+}
+
+#{
+  let variance = 0.09
+  let std = calc.sqrt(variance)
+  let za = (3.5 - 4) / std
+  let zb = (4.4 - 4) / std
+  numed-question(
+    lead: [
+      A machine produces bolts which are $N(4, 0.09)$ where measurements are in cm.
+      Bolts are measured accurately and any bolt smaller than 3.5 cm or larger than 4.4 cm is rejected.
+      Out of 500 bolts how many would be accepted?
+    ],
+  )[
+    #answer-box()[
+      $
+        P(3.5 < X < 4.4) & = P(#fmt-num(za) < Z < #fmt-num(zb)) \
+                         & = P(Z < #fmt-num(zb)) - P(Z < #fmt-num(za)) \
+                         & = P(Z < #fmt-num(zb)) - 1 + P(Z < #fmt-num(-za)) \
+                         & = #fmt-num(norm-cdf(zb) - 1 + norm-cdf(-za))
+      $
+      Out of 500 bolts $#fmt-num(norm-cdf(zb) - 1 + norm-cdf(-za)) times 500 = #fmt-num((norm-cdf(zb) - 1 + norm-cdf(-za)) * 500) approx 430$
+
+    ]
+  ]
+}
 
 #numed-question(
-  lead: [For a certain type of computers, the length of time between charges of the battery is normally distributed with a mean of 50 hours and a standard deviation of 15 hours. John owns one of these computers and wants to know the probability that the length of time will be between 50 and 70 hours],
+  lead: [
+    Suppose $"IQ" tilde N(100, 225)$.
+    A woman wants to form an Egghead society which only admits people with the top 1% IQ score.
+    What should she have to set the cut-off in the test to allow this to happen?
+  ],
 )[
-  #answer-box()
+  #answer-box()[
+    The top 1% is in the 99th percentile whose $Z$ score is #fmt-num(norm-inv(0.99)).
+    Thus the cut off IQ should be:
+    $
+      "IQ" & = Z times sigma + mu \
+           & = #fmt-num(norm-inv(0.99)) times #calc.sqrt(225) + 100 \
+           & = #fmt-num(norm-inv(0.99) * calc.sqrt(225) + 100)
+    $
+  ]
 ]
 
-#numed-question(
-  lead: [Entry to a certain University is determined by a national test. The scores on this test are normally distributed with a mean of 500 and a standard deviation of 100. Tom wants to be admitted to this university and he knows that he must score better than at least 70% of the students who took the test. Tom takes the test and scores 585. Will he be admitted to this university?],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [A large group of students took a test in Physics and the final grades have a mean of 70 and a standard deviation of 10. If we can approximate the distribution of these grades by a normal distribution, what percent of the student;],
-)[
-  #sub-question([scored higher than 80?], answer: [#answer-box()])
-  #sub-question([should pass the test (grades $\geq 60$)?], answer: [#answer-box()])
-  #sub-question([should fail the test (grades $< 60$)?], answer: [#answer-box()])
-]
-
-#numed-question(
-  lead: [A machine produces bolts which are $N(4, 0.09)$ where measurements are in cm. Bolts are measured accurately and any bolt smaller than 3.5 cm or larger than 4.4 cm is rejected. Out of 500 bolts how many would be accepted? Ans 430],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [Suppose $"IQ" tilde N(100, 22.5)$. a woman wants to form an Egghead society which only admits people with the top 1% IQ score. What should she have to set the cut-off in the test to allow this to happen? Ans 134.9],
-)[
-  #answer-box()
-]
-
-#numed-question(
-  lead: [A manufacturer does not know the mean and standard deviation of ball bearing he is producing. However a sieving system rejects all the bearings larger than 2.4 cm and those under 1.8 cm in diameter. Out of 1,000 ball bearings, 8% are rejected as too small and 5.5% as too big. What is the mean and standard deviation of the ball bearings produced? Ans mean=2.08 sigma=0.2],
-)[
-  #answer-box()
-]
+#{
+  let uperc = norm-inv(0.945)
+  let lperc = norm-inv(0.08)
+  let sols = solve-2x2(uperc, 1, 2.4, lperc, 1, 1.8)
+  numed-question(
+    lead: [
+      A manufacturer does not know the mean and standard deviation of ball bearing he is producing.
+      However a sieving system rejects all the bearings larger than 2.4 cm and those under 1.8 cm in diameter.
+      Out of 1,000 ball bearings, 8% are rejected as too small and 5.5% as too big.
+      What is the mean and standard deviation of the ball bearings produced?
+    ],
+  )[
+    #answer-box()[
+      Since 8% of ball bearing are too small 1.8cm sits at the 8th percentile with the $Z$ score #fmt-num(lperc) and 2.4cm sits at the 94.5th percentile with $Z$ score #fmt-num(uperc).
+      This yields the simultaneous equations:
+      $
+        2.4 = #fmt-num(uperc)sigma + mu\
+        1.8 = #fmt-num(lperc)sigma + mu
+      $
+      Solving yields:
+      $
+        sigma = #fmt-num(sols.at("x")) "cm"\
+        mu = #fmt-num(sols.at("y")) "cm"
+      $
+    ]
+  ]
+}
