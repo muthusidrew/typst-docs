@@ -1,4 +1,5 @@
-#import "assignment-template.typ": *
+#import "@local/assignment-template:0.1.0": *
+#import "@local/calc-helpers:0.4.0": *
 #import "@preview/cetz:0.5.1": canvas, draw
 #import "@preview/zap:0.6.0"
 
@@ -809,13 +810,13 @@
           $
             alpha & = h/2(k^2 - k_(0)^2) \
                   & = 2.5 times 10^(-3) (12 - 4)pi^2 \
-                  & = #fmt(2.5e-3 * 8 * calc.pi * calc.pi)" Np m"^(-1)
+                  & = #fmt-num(2.5e-3 * 8 * calc.pi * calc.pi)" Np m"^(-1)
           $
           The distance $d$ from the slab at which it decays to $37\% approx 1/e$ is:
           $
             exp(- alpha d) & = exp(-1) \
                    alpha d & = 1 \
-                         d & = #fmt(1 / (2.5e-3 * 8 * calc.pi * calc.pi))" m"
+                         d & = #fmt-num(1 / (2.5e-3 * 8 * calc.pi * calc.pi))" m"
           $
         ],
       )
@@ -1201,19 +1202,19 @@
           For $"TE"_(10)$:
           $
             f_(c) & = frac(3 times 10^(8), 2 times 109.22 times 10^(-3)) \
-                  & = #fmt((3e8 / (2 * 109.22e-3)) * 1e-9) "GHz"
+                  & = #fmt-num((3e8 / (2 * 109.22e-3)) * 1e-9) "GHz"
           $
 
           For $"TE"_(01)$:
           $
             f_(c) & = frac(3 times 10^(8), 2 times 109.22 times 10^(-3)) times frac(109.22, 54.61) \
-                  & = #fmt((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) * 1e-9) "GHz"
+                  & = #fmt-num((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) * 1e-9) "GHz"
           $
 
           For $"TE"_(20)$:
           $
             f_(c) & = frac(3 times 10^(8), 2 times 109.22 times 10^(-3)) times 2 \
-                  & = #fmt((3e8 / (2 * 109.22e-3)) * 2 * 1e-9) "GHz"
+                  & = #fmt-num((3e8 / (2 * 109.22e-3)) * 2 * 1e-9) "GHz"
           $
         ],
       )
@@ -1221,12 +1222,12 @@
       #sq(
         [Obtain the highest frequency theoretically allowable for single-mode operation hence determine the reduction in the usable bandwidth the WR-430 specification presents.],
         answer: answer-box()[
-          The highest frequency theoretically allowable in this waveguide for single mode operation is #fmt((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) * 1e-9) GHz which is the cut-off for the next higher mode above the dominant $"TE"_(10)$ mode.
+          The highest frequency theoretically allowable in this waveguide for single mode operation is #fmt-num((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) * 1e-9) GHz which is the cut-off for the next higher mode above the dominant $"TE"_(10)$ mode.
 
-          The wave guide however operates between 1.70 and 2.60 GHz giving a bandwidth of #fmt(2.60 - 1.70) GHz, the max theoretical bandwidth is #fmt(((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9) GHz the reduction in usable bandwidth is hence:
+          The wave guide however operates between 1.70 and 2.60 GHz giving a bandwidth of #fmt-num(2.60 - 1.70) GHz, the max theoretical bandwidth is #fmt-num(((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9) GHz the reduction in usable bandwidth is hence:
           $
-            "% reduction" &= frac(#fmt(((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9) - #fmt(2.60 - 1.70), #fmt(((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9)) times 100
-            &= #fmt((((((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9) - (2.60 - 1.70)) / (((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9)) * 100)\%
+            "% reduction" &= frac(#fmt-num(((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9) - #fmt-num(2.60 - 1.70), #fmt-num(((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9)) times 100
+            &= #fmt-num((((((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9) - (2.60 - 1.70)) / (((3e8 / (2 * 109.22e-3)) * (109.22 / 54.61) - (3e8 / (2 * 109.22e-3))) * 1e-9)) * 100)\%
           $
 
         ],
@@ -1362,9 +1363,6 @@
 
             let pi-x = 5.0
             let y-top = 3.4
-            let z-max = 2.5 * pi-x // 5.0
-            let rx = (pi-x / 2) - 0.15
-            let ry = y-top / 4
             let cy = y-top / 2
 
             // Top plate (y/b = 1)
@@ -1399,45 +1397,74 @@
             e-into((0, 0), radius: 0.15)
             content((-0.18, -0.28), [x])
 
-            // Left half-ellipse (center (0, cy), drawn 90deg -> -90deg, i.e. clockwise)
-            arc(
-              (0, cy + ry),
-              start: 90deg,
-              stop: -90deg,
-              radius: (rx, ry),
-              stroke: (paint: black, thickness: 0.85pt, dash: "dashed"),
-            )
-            ell-arrow(0, cy, rx, ry, 50deg)
+            // x-units per radian of beta*z
+            let sx = pi-x / calc.pi
 
-            // Central ellipse centered at beta*z = pi (plain circle, no marks)
-            circle(
-              (pi-x, cy),
-              radius: (rx, ry),
-              stroke: (paint: black, thickness: 0.85pt, dash: "dashed"),
-            )
-            ell-arrow(pi-x, cy, rx, ry, 90deg) // top, pointing left (CCW)
-            ell-arrow(pi-x, cy, rx, ry, 270deg) // bottom, pointing right (CCW)
-
-            // Right half-ellipse (center (2*pi - x, cy), drawn 270deg -> 90deg, CCW)
-            arc(
-              (2 * pi-x, ry),
-              start: 270deg,
-              stop: 90deg,
-              radius: (rx, ry),
-              stroke: (paint: black, thickness: 0.85pt, dash: "dashed"),
-            )
-            ell-arrow(2 * pi-x, cy, rx, ry, 120deg)
-
-            // Cross cluster around beta*z = pi/2
-            let cx1 = 0.5 * pi-x
-            for pt in ((cx1, cy), (cx1 - 0.32, cy), (cx1 + 0.32, cy), (cx1, cy + 0.34), (cx1, cy - 0.34)) {
-              e-into(pt)
+            // Arrowhead at pts[i], pointing toward pts[i+1]
+            let arrow-at(pts, i) = {
+              mark(
+                pts.at(i),
+                pts.at(i + 1),
+                symbol: ">",
+                fill: black,
+                stroke: black,
+                scale: 0.8,
+                anchor: "center",
+              )
             }
 
-            // Dot cluster around beta*z = 3pi/2
-            let cx2 = 1.5 * pi-x
-            for pt in ((cx2, cy), (cx2 - 0.32, cy), (cx2 + 0.32, cy), (cx2, cy + 0.34), (cx2, cy - 0.34)) {
-              e-out(pt)
+            // One cell of sin(pi y/b) |cos(beta z)| = K, centered at beta*z = c (radians)
+            // part: "full", "right" (center at 0, clipped at z=0), "left" (center at 2pi, clipped at z-max)
+            // dir: 1 = counterclockwise, -1 = clockwise
+            let draw-cell(c, K, part: "full", dir: 1) = {
+              let N = 80
+              let y0 = (calc.asin(K) / 1rad) / calc.pi // where sin(pi y) = K, loop tips
+              let right = ()
+              let left = ()
+              for i in range(N + 1) {
+                let t = i / N
+                // cosine spacing clusters points near the tips, where the curve is steep
+                let y = y0 + (1 - 2 * y0) * (1 - calc.cos(calc.pi * t)) / 2
+                let s = calc.sin(calc.pi * y)
+                let dz = calc.acos(calc.min(1.0, K / s)) / 1rad
+                right.push(((c + dz) * sx, y * y-top))
+                left.push(((c - dz) * sx, y * y-top))
+              }
+              // right side goes bottom -> top, left side reversed goes top -> bottom (CCW)
+              let pts = if part == "full" { right + left.rev() } else if part == "right" { right } else { left.rev() }
+              if dir == -1 { pts = pts.rev() }
+
+              let stroke = (paint: black, thickness: 0.7pt, dash: "dashed")
+              line(..pts, close: part == "full", stroke: stroke)
+
+              // Arrows at the widest points of the loop
+              let h = calc.quo(N, 2)
+              if part == "full" {
+                arrow-at(pts, h)
+                arrow-at(pts, N + 1 + h)
+              } else {
+                arrow-at(pts, h)
+              }
+            }
+
+            // Nested contours: larger K gives smaller loops
+            for k in (0.1, 0.2, 0.3, 0.5, 0.8) {
+              draw-cell(0, k, part: "right", dir: -1) // half cell at beta*z = 0
+              draw-cell(calc.pi, k, part: "full", dir: 1) // full cell at beta*z = pi
+              draw-cell(2 * calc.pi, k, part: "left", dir: -1) // half cell at beta*z = 2pi
+            }
+
+            // E field: E_x ~ sin(pi y/b) sin(beta z), symbol size scales with |E|
+            for i in range(1, 12) {
+              let zr = i * calc.pi / 6 // beta*z in radians
+              for y in (0.2, 0.35, 0.5, 0.65, 0.8) {
+                let v = calc.sin(calc.pi * y) * calc.sin(zr)
+                if calc.abs(v) > 0.2 {
+                  let pos = (zr * sx, y * y-top)
+                  let r = 0.05 + 0.1 * calc.abs(v)
+                  if v > 0 { e-into(pos, radius: r) } else { e-out(pos, radius: r) }
+                }
+              }
             }
           }),
         )
@@ -1447,6 +1474,243 @@
 ]
 
 
+#numed-question(
+  lead: [
+    A standard WG16 (WR-90) air-filled rectangular waveguide is intended for X-band operation.
+    Its inner dimensions are $a = 22.9 "mm"$ and $b = 10.2 "mm"$.
+    The guide must operate in a single mode, with the operating frequency at least 25% above the dominant-mode cutoff frequency and not exceeding 95% of the next higher-order mode cutoff frequency.
+    Determine the allowable operating frequency range.
+  ],
+)[
+  #answer-box()[
+    We know TEM mode is impossible for a hollow single conductor waveguide so the possible modes are TE and TM.
+    TM modes require $m gt.eq 1$ and $n gt.eq 1$ making the lowest TM mode $"TM"_(11)$ whose cutoff is relatively high.
+    The lowest TE mode is $"TE"_(10)$ with a cutoff frequency given by;
+    $
+      f_(c"TE"_10) = c/2a
+    $
+    ($c = 300"GHzmm"$ as in speed of light since the waveguide is air-filled)
+
+    Subsituting the value of $a$ into the above expressions:
+    $
+      f_(c"TE"_10) & = c/2a \
+                   & = frac(300, 2 times 22.9) \
+                   & = #(calc.round(300 / (2 * 22.9), digits: 2)) "GHz" \
+      f_(c"TE"_20) & = c/a \
+                   & = frac(300, 22.9) \
+                   & = #(calc.round(300 / 22.9, digits: 2)) "GHz"
+    $
+
+    Applying the given margins:
+    $
+      f_"min" & = 1.25 times #(calc.round(300 / (2 * 22.9), digits: 2)) \
+              & = #(calc.round(1.25 * (300 / (2 * 22.9)), digits: 2)) "GHz" \
+      f_"max" & = 0.95 times #(calc.round(300 / (2 * 22.9), digits: 2)) \
+              & = #(calc.round(0.95 * (300 / 22.9), digits: 2)) "GHz" \
+    $
+
+    Therefore the allowable single mode frequency range is:
+    $
+      #(calc.round(1.25 * (300 / (2 * 22.9)), digits: 2)) "GHz" lt.eq f lt.eq #(calc.round(0.95 * (300 / 22.9), digits: 2)) "GHz"
+    $
+
+  ]
+]
+
+#numed-question(
+  lead: [Table of normalised cut-off frequencies],
+)[
+  #answer-box()[
+    The expression for cut off frequency in $"TE"$ mode is:
+    $
+      f_(c" TE"_("mn")) = frac(c, 2a) sqrt(m^2 + (frac(n a, b))^2)
+    $
+
+    For $"TE"_(10)$
+    $
+      f_(c" TE"_("10")) = frac(c, 2a)
+    $
+
+    An expression for the normailsed version is therefore:
+    $
+      frac(f_(c" TE"_("mn")), f_(c" TE"_("10"))) = sqrt(m^2 + (frac(n a, b))^2)
+    $
+    We take $a approx 2b$ hence simplifying further to:
+    $
+      frac(f_(c" TE"_("mn")), f_(c" TE"_("10"))) = sqrt(m^2 + (2n)^2)
+    $
+
+    #{
+      let k = 6
+
+      // 1. Compute values once as a matrix: matrix.at(m).at(n)
+      let matrix = range(k + 1).map(m => range(k + 1).map(n => calc.sqrt(m * m + 4 * n * n)))
+
+      // 2. Gradient from the row-major flattening (same order as table data)
+      let colored = hsv-gradient(matrix.flatten())
+
+      // 3. Precompute fills: header cells (row/col == 0) stay uncolored
+      let fills = range(k + 2).map(row => range(k + 2).map(col => {
+        if row == 0 or col == 0 {
+          none
+        } else {
+          colored.at((row - 1) * (k + 1) + (col - 1)).at(1).transparentize(50%)
+        }
+      }))
+
+      // 4. Build table cells in one pass
+      let cells = ([*m \\ n*],)
+      for n in range(k + 1) { cells.push([*#n*]) }
+      for m in range(k + 1) {
+        cells.push([*#m*])
+        for n in range(k + 1) {
+          let c = m * m + 4 * n * n
+          let val = if c > 0 { simp-surd(c) } else { [0] }
+          cells.push(val)
+        }
+      }
+
+      // 5. Render
+      align(center)[
+        #table(
+          columns: k + 2,
+          align: center + horizon,
+          fill: (col, row) => fills.at(row).at(col),
+          ..cells
+        )
+      ]
+    }
+    I added the hsv gradient to see if I could spot something.
+    It is clear that lower modes generally have lower cutoff frequencies this makes sense considering $m$ counts the number of half-wavelengths that fit across $a$ and $n$ counts the number of half-wavelenghts across $b$.
+    This however does not mean the cut-off is monotonically increasing, case in point:
+    $
+      (0,3) & = 6 & > (2,2) = 2sqrt(5)
+    $
+    even though $3 < 4$ from $m + n$.
+
+    Since $a approx 2b$ that means half-wavelengths across $b$ cost twice as much in frequency as half-wavelengths across $a$.
+    The above explain why the degenerate modes occur as
+    $
+      (2,0) equiv (0,1) & = 2 \
+      (4,0) equiv (0,2) & = 4 \
+      (4,1) equiv (2,2) & = 2 sqrt(5)
+    $
+    Generally degeneracy happens when $m_(1)^2 + 4n_(1)^2 = m_(2)^2 + 4n_(2)^2$
+
+    The $(0,0)$ entry is not a mode but a trivial solution of the transverse Helmholtz problem.
+  ]
+]
+
+#numed-question(
+  lead: [Determine the dominant modes and the resonance frequencies in a hollow rectangular section cavity with:],
+)[
+  #sub-question(
+    [$a > b > d$],
+    answer: answer-box()[
+
+    ],
+  )
+
+  #sub-question(
+    [$a > d > b$],
+    answer: answer-box()[
+
+    ],
+  )
+
+  #sub-question(
+    [$a = b = d$],
+    answer: answer-box()[
+
+    ],
+  )
+]
+
+#{
+  let k-squared = ex("(2 * pi * 10.55 )^2 * 4 * pi  * 2.25  * (1/(36 * pi)) * 10^2")
+  let kc-squared = ex("(1 * pi^2)/((11.5 * 10^(-3))^2)")
+  let angular-frequency = r-mul(2, r-pi, 10.55e9)
+  let permittivity = r-div(2.25, r-mul(36, r-pi, 10e9))
+  let propagation-constant = r-sqrt(r-sub(k-squared, kc-squared))
+  let wavelength = r-div(r-mul(2, r-pi), propagation-constant)
+  let phase-velocity = r-mul(angular-frequency, wavelength)
+  let intrinsic-impedance = ex("sqrt((4 * pi) / (2.25  * (1/(36 * pi))))*10")
+  let wave-impedance = r-div(r-mul(r-sqrt(k-squared), intrinsic-impedance), propagation-constant)
+  let dielectric-conductivity = r-mul(angular-frequency, permittivity, 4e-4)
+  let dielectric-attenuation = r-mul(r-div(dielectric-conductivity, 2), wave-impedance)
+  numed-question(
+    lead: [
+      A $"TE"_(10)$ mode of frequency $10.55$ GHz is propagating in a brass rectangular section waveguide of inner dimensions $a = 11.5 "mm"$ and $b = 6 "mm"$.
+      If the dielectric medium in the guid is polystyrene with $mu_(r) = 1$ and $epsilon_(r) = 2.25$ $tan delta_(l) = 4 times 10^(-4)$.
+      Take $sigma_("brass ") = 1.57 times 10^(7) "S m"^(-1)$
+      Determine:
+    ],
+  )[
+    #sub-question(
+      [Phase propagation constant and the guide wavelength],
+      answer: answer-box()[
+        $
+          k_(c)^2 & = (frac(m pi, a))^2 + (frac(n pi, b))^2 \
+              k^2 & = omega^2 mu epsilon \
+                  & = #r-show(k-squared) \
+          k_(c)^2 & = gamma^(2) + k^2 \
+            gamma & = sqrt(k_(c)^2 - k^2) \
+        $
+        Ok so we assume the dielectric is lossless here even though we have a dielectric loss since it has a negligble impact on the phase constant treating $gamma approx j beta$ introduces an error of less than $1 times 10^(-4) \%$.
+        Thus:
+        $
+          j beta & = sqrt(k_(c)^2 - k^2) \
+            beta & = sqrt(k^2 - k_(c)^2) \
+                 & = #r-show(propagation-constant) \
+                 & = #fmt-num(propagation-constant) "rad m"^(-1)
+        $
+
+        The wavelength is then:
+        $
+          lambda & = frac(2 pi, beta) \
+                 & = #r-show(wavelength) \
+                 & = #fmt-num(wavelength, form: "eng") "m"
+        $
+      ],
+    )
+
+    #sub-question(
+      [The phase velocity in the guide],
+      answer: answer-box()[
+        The phase velocity is given by:
+        $
+          v_("ph") & = 2 pi f dot lambda \
+                   & = #r-show(phase-velocity) \
+                   & = #fmt-num(phase-velocity, form: "eng") "m s"^(-1)
+        $
+      ],
+    )
+
+    #sub-question(
+      [The wave impedance],
+      answer: answer-box()[
+        $
+          Z_("TE") & = frac(k eta, beta) \
+                   & = #r-show(wave-impedance) \
+                   & = #fmt-num(wave-impedance) thin Omega
+        $
+      ],
+    )
+
+    #sub-question(
+      [The attenuation constant],
+      answer: answer-box()[
+        $
+          alpha_(d) & = frac(sigma_(d), 2) Z_("TE") \
+          sigma_(d) & = omega epsilon tan delta_(l) \
+                    & = #r-show(dielectric-conductivity) \
+          alpha_(d) & = #r-show(dielectric-attenuation) \
+                    & = #fmt-num(dielectric-attenuation, form: "eng") "Np m"^(-1)
+        $
+      ],
+    )
+  ]
+}
 = DeepSeek
 // #numed-question()[
 //   #sub-question(
@@ -2062,3 +2326,9 @@ $
     caption: [Standing-wave fields in the guide: #text(blue)[electric ($E_x$)] and #text(red)[magnetic (flux loops in $"yz"$)]],
   )
 ]
+
+#let var = ex("(3 + pi j)/(2 + 1j)")
+
+
+[#var] [#ex-show(var)]
+
