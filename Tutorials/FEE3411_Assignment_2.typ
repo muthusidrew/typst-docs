@@ -3,8 +3,9 @@
 #import "@preview/cetz-plot:0.1.4": plot
 #import "@preview/zap:0.6.0"
 
+#let info = toml("personal-info.toml")
 #show: assignment.with(
-  reg-no: "FEE3/2143/2023",
+  reg-no: info.reg_no,
   assignment-name: "FEE3411 Assignment 2",
 )
 
