@@ -1170,18 +1170,19 @@
       ]
       Find the mean and variance of $X$],
   )[
-    #answer-box()
-    The mean is:
-    $
-      mu & = sum x dot P(X = x) \
-         & = mean
-    $
+    #answer-box()[
+      The mean is:
+      $
+        mu & = sum x dot P(X = x) \
+           & = mean
+      $
 
-    The variance:
-    $
-      sigma^2 & = sum (x - mu)^2 dot P(X = x) \
-              & = variance
-    $
+      The variance:
+      $
+        sigma^2 & = sum (x - mu)^2 dot P(X = x) \
+                & = variance
+      $
+    ]
   ]
 }
 
