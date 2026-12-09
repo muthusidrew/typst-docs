@@ -1,4 +1,5 @@
 #import "@local/assignment-template:0.1.0": *
+#import "@local/calc-helpers:0.4.0": *
 
 #let info = toml("personal-info.toml")
 #show: assignment.with(
@@ -17,7 +18,18 @@
       and state how many of its roots lie in the right half plane.
     ],
     answer: answer-box()[
-
+      #align(center)[
+        #table(
+          columns: 4,
+          [5], [1], [4], [3],
+          [4], [2], [6], [9],
+          [3], [#((8 - 6) / 2)], [#((6 - 9) / 2)], [0],
+          [2], [#((6 + 3) / 1)], [#((9 - 0) / 1)], [0],
+          [1], [#((-13.5 - 9) / 9)], [0], [0],
+          [0], [#((-2.5 * 9 - 0) / -2.5)], [0], [0],
+        )
+      ]
+      Since there are two sign changes from 9 to -2.5 and from -2.5 to 9 there are two roots in the right hand plane.
     ],
   )
 
@@ -28,7 +40,9 @@
       You will meet a special case. Handle it, state how many roots lie in the right half plane, and — this is the point of the question — say precisely what the special case tells you about the geometry of the root set. Is this system marginally stable?
     ],
     answer: answer-box()[
-
+      #align(center)[
+        #routh-array((1, 3, 4, 12, 5, 15))
+      ]
     ],
   )
 ]
