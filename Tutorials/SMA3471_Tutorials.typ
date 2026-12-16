@@ -2596,3 +2596,697 @@ However I still used the four rules she gave since we'll be using tables ranging
     ]
   ]
 }
+#pagebreak()
+
+= Exercise 7: Change of Variable Technique
+
+#numed-question(
+  lead: [
+    A continuous random variable $X$ has the probability density function:
+    $
+      f(x) = cases(
+        2x "," & 0 < x < 1,
+        0 "," & "elsewhere"
+      )
+    $
+    Determine the probability density function of the random variable $Y = X^2$ and state its support.
+  ],
+)[
+  #answer-box()[
+    Since $2x > 0$ between 0 and 1 the support of $X$ is $0 < x < 1$.
+    Also $Y = X^2$ so the it can never take a value outside the same interval($(0,1)$ is closed under squaring /*Correct math speak?*/) making its support $0 < y < 1$
+    Because $g(x) = x^2$ is strictly increasing, we can invert it cleanly :
+    $
+      x & = g^(-1)(y) \
+        & = sqrt(y)
+    $
+    The derivative is then:
+    $
+      frac(dif x, dif y) = frac(1, 2sqrt(y))
+    $
+    Now getting the derivative may have jumped the gun but lemme explain probabilities are areas in a graph not heights, changing variables stretches or squishes the horizontal width of intervals.
+    To get around this we start with the cumulative area which stays invariant under a transformation
+    #canvas({
+      import draw: *
+
+      // --- Left Plot: f_X(x) = 2x ---
+      group(name: "left", {
+        // Axes
+        line((-0.2, 0), (3.5, 0), mark: (end: ">"), name: "x-axis")
+        line((0, -0.2), (0, 3.5), mark: (end: ">"), name: "y-axis")
+        content((3.6, 0), $x$, anchor: "west")
+        content((0, 3.6), $f_X(x)$, anchor: "south")
+
+        // Shaded Area for x in [0, 0.5] -> Area = 0.5 * 0.5 * 1 = 0.25
+        // Scale: 1 unit = 3cm on x, 1 unit = 1.5cm on y
+        line((0, 0), (1.5, 0), (1.5, 1.5), close: true, fill: blue.lighten(75%), stroke: none)
+
+        // PDF Line f(x) = 2x (from (0,0) to (1,2) -> scaled (3, 3))
+        line((0, 0), (3, 3), stroke: (paint: blue, thickness: 1.5pt))
+
+        // Markers & Labels
+        line((1.5, 0), (1.5, 1.5), stroke: (dash: "dashed", paint: blue))
+        line((3, 0), (3, 3), stroke: (dash: "dashed", paint: gray))
+        content((1.5, -0.15), $0.5$, anchor: "north")
+        content((3, -0.15), $1.0$, anchor: "north")
+        content((-0.15, 3), $2$, anchor: "east")
+        content((1.05, 0.45), text(fill: blue.darken(20%), size: 8pt)[Area = 0.25])
+        content((1.5, -0.8), [*Original: $X$*])
+      })
+
+      // Arrow showing transformation
+      line((4.2, 1.5), (5.5, 1.5), mark: (end: ">"), stroke: 1.5pt)
+      content((4.85, 1.8), $Y = X^2$)
+
+      // --- Right Plot: f_Y(y) = 1 ---
+      group(name: "right", {
+        set-origin((6.2, 0))
+        // Axes
+        line((-0.2, 0), (3.5, 0), mark: (end: ">"))
+        line((0, -0.2), (0, 3.5), mark: (end: ">"))
+        content((3.6, 0), $y$, anchor: "west")
+        content((0, 3.6), $f_Y(y)$, anchor: "south")
+
+        // Shaded Area for y in [0, 0.25] -> Area = 0.25 * 1 = 0.25
+        // Scale: 1 unit = 3cm on y-axis, 1 unit = 1.5cm on height
+        rect((0, 0), (0.75, 1.5), fill: green.lighten(75%), stroke: none)
+
+        // PDF Line f(y) = 1 (from (0,1) to (1,1) -> scaled (0, 1.5) to (3, 1.5))
+        line((0, 1.5), (3, 1.5), stroke: (paint: green.darken(20%), thickness: 1.5pt))
+
+        // Markers & Labels
+        line((0.75, 0), (0.75, 1.5), stroke: (dash: "dashed", paint: green.darken(20%)))
+        line((3, 0), (3, 1.5), stroke: (dash: "dashed", paint: gray))
+        content((0.75, -0.15), $0.25$, anchor: "north")
+        content((3, -0.15), $1.0$, anchor: "north")
+        content((-0.15, 1.5), $1$, anchor: "east")
+        content((0.37, 2.0), text(fill: green.darken(30%), size: 8pt)[Area = 0.25], anchor: "south")
+        line((0.37, 1.95), (0.37, 0.8), mark: (end: ">"), stroke: (paint: green.darken(30%), thickness: 0.8pt))
+        content((1.5, -0.8), [*Transformed: $Y$*])
+      })
+    })
+    So this leads us to CDFs which deal with area.
+    $
+      F_(Y)(y) & = P(g(X) lt.eq y) \
+    $
+    Now applying the inverse function $g^(-1)$ to both sides of the inequality inside the probality yields:
+    $
+      g^(-1)(g(X)) lt.eq g^(-1)(y) arrow.double.r.l X lt.eq g^(-1)(y)
+    $
+    Because $g$ is strictly increasing its inverse is also strictly increasing preserving the direction of $lt.eq$ since they are the exact set of outcomes for 2 reasons:
+    + invertibility on the support(no ambiguity in finding the inverse)
+    + order preservation due to the functions being strictly increasing
+    Additionally their probabilities are identical(CDFs are the same).
+    $
+      F_(Y)(y) & = P(X lt.eq g^(-1)(y)) \
+               & = F_(X)(g^(-1)(y))
+    $
+    Differentiating both sides w.r.t y using the Chain rule:
+    $
+      f_(y)(y) & = frac(dif, dif y)F_(x)(g^(-1)(y)) \
+               & = f_(X)(g^(-1)(y)) dot frac(dif, dif y) g^(-1)(y) , quad x = g^(-1)(y) \
+               & = f_(X)(g^(-1)(y)) dot frac(dif x, dif y)
+    $
+    If $g(x)$ were strictly decreasing the inequality sign is flipped which leads to:
+    $
+      P(g(X) lt.eq y) & = P(X gt.eq g^(-1)(y)) \
+                      & = 1 - F_(X)(g^(-1)(y))
+    $
+    Differentiating:
+    $
+      1 - F_(X)(g^(-1)(y)) arrow.double.r -f_(X)(g^(-1)(y)) frac(dif x, dif y)
+    $
+    because $g(-1)$ is also decreasing the negatives cancel out so the general formula, known as the transformation formula is:
+    $
+      f_(Y)(y) = f_(X)(g^(-1)(y)) lr(|frac(dif x, dif y)|)
+    $
+    The transformation formula yields:
+    $
+      f_(Y)(y) & = f_(X)(g^(-1)(y)) lr(|frac(dif x, dif y)|), : 0 < y < 1 \
+               & = 2 sqrt(y) dot lr(|frac(1, 2 sqrt(y))|) \
+               & = 1
+    $
+    The probability density function is thus:
+    $
+      f(y) & = cases(
+               1 "," & 0 < y < 1,
+               0 "," & "elsewhere"
+             )
+    $
+  ]
+]
+
+#numed-question(
+  lead: [
+    Let $X$ be a continuous random variable with PDF:
+    $
+      f(x) = cases(
+        e^(-x) "," & x > 0,
+        0 "," & "elsewhere"
+      )
+    $
+    Find the PDF of $Y = ln(X)$ and specify its range.
+  ],
+)[
+  #answer-box()[
+    $
+                       x & = g^(-1)(y) \
+                         & = e^(y) \
+      frac(dif x, dif y) & = e^(y)
+    $
+    Using the transformation formula:
+    $
+      f_(Y)(y) & = f_(X)(g^(-1)(y)) lr(|frac(dif x, dif y)|) \
+               & = e^(-e^(y)) e^(y) \
+               & = e^(y - e^(y))
+    $
+
+    Finding the support:
+    $
+      x arrow 0^(+), ln(x) arrow - oo \
+      x arrow oo, ln(x) arrow oo
+    $
+
+    Thus the PDF is:
+    $
+      f_(Y)(y) =cases(
+        e^(y - e^(y)) "," & -oo < y < oo,
+        0 "," & "elsewhere"
+      )
+    $
+  ]
+]
+
+#pagebreak()
+= Exercise 8: Moment-Generating Functions (MGF)
+
+#numed-question(
+  lead: [
+    A discrete random variable $X$ has the probability mass function:
+    $
+      P(X = x) = cases(
+        1/3 "," & x = 1,
+        2/3 "," & x = 2,
+        0 "," & "elsewhere"
+      )
+    $
+  ],
+)[
+  #sub-question(
+    [Find the moment-generating function $M_(X)(t)$ of $X$.],
+    answer: answer-box()[
+      $
+        M_(X)(t) & = sum_(x = 1)^(2) e^(t x)P(X = x) \
+                 & = frac(e^(t), 3) + frac(2 e^(2t), 3) \
+      $
+
+    ],
+  )
+  #sub-question(
+    [Use the MGF to find the mean $E(X)$ and variance $op("Var")(X)$ of $X$.],
+    answer: answer-box()[
+      $
+        mu & = E(X) \
+           & = lr(frac(dif, dif t) M_(X)(t)|)_(t = 0) \
+           & = lr(frac(e^(t), 3) + frac(4 e^(2t), 3)|)_(t = 0) \
+           & = 1/3 + 4/3 \
+           & = 5/3
+      $
+      $
+        op("Var")(X) & = E(X^2) - E(X)^2 \
+              E(X^2) & = lr(frac(dif^2, dif t^2) M_(X)(t)|)_(t = 0) \
+                     & = lr(frac(e^(t), 3) + frac(8 e^(2t), 3)|)_(t = 0) \
+                     & = 1/3 + 8/3 \
+                     & = 3 \
+        op("Var")(X) & = 27/9 - 25/9 \
+                     & = 2/9
+      $
+    ],
+  )
+]
+
+#numed-question(
+  lead: [
+    The moment-generating function of a random variable $Y$ is given by:
+    $
+      M_(Y)(t) = e^(3t + 2t^2)
+    $
+    Identify the distribution of $Y$ and use the MGF to determine its mean and variance.
+  ],
+)[
+  #answer-box()[
+    $
+      mu & = E(Y) \
+         & = lr(frac(dif, dif t) M_(Y)(t)|)_(t = 0) \
+         & = lr((3 + 4t)e^(3t + 2t^2)|)_(t = 0) \
+         & = 3
+    $
+    $
+      op("Var")(Y) & = E(Y^2) - E(Y)^2 \
+            E(Y^2) & = lr(frac(dif^2, dif t^2) M_(Y)(t)|)_(t = 0) \
+                   & = [(9 + 12t)e^(3t + 2t^2) + 4e^(3t + 2t^2) + (12t + 16t^2)e^(3t + 2t^2)]_(t = 0) \
+                   & = 9 + 4 \
+                   & = 13 \
+      op("Var")(Y) & = 13 - 9 \
+                   & = 4
+    $
+
+    So apparently MGFs can be pattern matched to their distributions.
+    This is backed by the Uniqueness theorem.
+    This pattern is that of normal distributions whose MGF is of the form:
+    $
+      M_(Y)(t) = e^(mu t + 1/2 sigma^2 t^2)
+    $
+    Which makes the distribution:
+    $
+      Y tilde N(3, 4)
+    $
+  ]
+]
+
+= Exercise 9: Named Discrete Distributions (Binomial, Poisson, Negative Binomial)
+
+#numed-question(
+  lead: [
+    A factory produces light bulbs, and historical data shows that 5% of them are defective.
+    A quality control inspector randomly selects a sample of 20 bulbs.
+  ],
+)[
+  #sub-question(
+    [State the distribution of the number of defective bulbs in the sample, including its parameters.],
+    answer: answer-box()[
+      The distribution is a Binomial distribution with $n = 20$ and $p = 0.05$
+      $
+        X tilde "Bin"(20, 0.05)
+      $
+    ],
+  )
+  #sub-question(
+    [Calculate the probability that exactly 2 bulbs in the sample are defective.],
+    answer: answer-box()[
+      The PMF for a Binomial distribution is:
+      $
+        P(X = x) = binom(n, x)(p)^(x)(1 - p)^(n - x)
+      $
+      For $x = 2$:
+      $
+        P (X = 2) = #fmt-num(nCr(20, 2) * calc.pow(0.05, 2) * calc.pow(0.95, 18))
+      $
+    ],
+  )
+  #sub-question(
+    [Calculate the probability that at least 19 bulbs are non-defective.],
+    answer: answer-box()[
+      $
+        P("working" gt.eq 19) & = P(X lt.eq 1) \
+        & = P(X = 0) + P(X = 1) \
+        & = #fmt-num(nCr(20, 0) * calc.pow(0.05, 0) * calc.pow(0.95, 20))
+        + #fmt-num(nCr(20, 1) * calc.pow(0.05, 1) * calc.pow(0.95, 19)) \
+        & = #fmt-num(nCr(20, 0) * calc.pow(0.05, 0) * calc.pow(0.95, 20) + nCr(20, 1) * calc.pow(0.05, 1) * calc.pow(0.95, 19)) \
+      $
+    ],
+  )
+]
+
+#numed-question(
+  lead: [
+    The number of customers arriving at a bank teller follows a Poisson distribution with an average rate of 4 customers per 15-minute interval.
+  ],
+)[
+  #sub-question(
+    [What is the probability that exactly 6 customers arrive in a given 15-minute interval?],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [What is the probability that more than 2 customers arrive in a 15-minute interval?],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+= Exercise 10: Named Continuous Distributions (Gamma & Beta)
+
+#numed-question(
+  lead: [
+    The survival time $T$ (in months) of a certain electronic component follows a Gamma distribution with shape parameter $alpha = 3$ and scale parameter $beta = 2$.
+  ],
+)[
+  #sub-question(
+    [Write down the probability density function of $T$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Calculate the expected survival time and the variance of the survival time.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+#numed-question(
+  lead: [
+    A random variable $X$ follows a standard Beta distribution with parameters $alpha = 2$ and $beta = 3$.
+  ],
+)[
+  #sub-question(
+    [Find the mean and variance of $X$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Calculate $P(X < 0.5)$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+= Exercise 11: Normal Approximation to the Binomial Distribution
+
+#numed-question(
+  lead: [
+    A fair coin is tossed 100 times. Let $X$ be the number of heads observed.
+  ],
+)[
+  #sub-question(
+    [State the conditions required to use the normal approximation to the binomial distribution and verify if they are met.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Using the normal approximation with a continuity correction, estimate the probability of getting between 45 and 55 heads, inclusive.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+= Exercise 12: Sums of Independent Random Variables
+
+#numed-question(
+  lead: [
+    Let $X$ and $Y$ be two independent normal random variables such that $X tilde N(50, 16)$ and $Y tilde N(30, 9)$.
+  ],
+)[
+  #sub-question(
+    [Find the distribution of $W = X + Y$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Find the distribution of $V = 2X - Y$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Calculate $P(X + Y > 85)$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+= Exercise 13: Hypothesis Testing for a Single Mean
+
+#numed-question(
+  lead: [
+    A manufacturer claims that the mean lifetime of their batteries is 500 hours.
+    A consumer protection agency tests a random sample of 36 batteries and finds a sample mean of 485 hours.
+    Assume the population standard deviation is known to be $sigma = 40$ hours.
+  ],
+)[
+  #sub-question(
+    [State the null and alternative hypotheses to test if the mean lifetime is less than claimed.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Calculate the appropriate test statistic.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Using a 5% level of significance, state your conclusion in the context of the problem.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+#numed-question(
+  lead: [
+    A new teaching method is introduced to improve student performance.
+    A random sample of 16 students taught using this method yields a mean test score of 78 with a sample standard deviation of 10.
+    The historical mean score for this test is known to be 72.
+    Assume the test scores are normally distributed.
+  ],
+)[
+  #sub-question(
+    [State the null and alternative hypotheses to test if the new method increases the mean score.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Calculate the appropriate test statistic and state the degrees of freedom.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Using a 1% level of significance, determine the critical value and state your conclusion.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+= Exercise 14: Estimation Methods (MoM & MLE)
+
+#numed-question(
+  lead: [
+    Let $X_1, X_2, dots, X_n$ be a random sample from a population with the probability density function:
+    $
+      f(x) = theta x^(theta - 1), quad "for " 0 < x < 1, quad theta > 0
+    $
+    Find:
+  ],
+)[
+  #sub-question(
+    [The Method of Moments (MoM) estimator for $theta$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [The Maximum Likelihood Estimator (MLE) for $theta$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+#numed-question(
+  lead: [
+    Suppose $X_1, X_2, dots, X_n$ is a random sample from an exponential distribution with parameter $lambda$, having PDF:
+    $
+      f(x) = lambda e^(-lambda x), quad "for " x > 0
+    $
+    Show that the Maximum Likelihood Estimator for $lambda$ is $hat(lambda) = 1 / bar(X)$.
+  ],
+)[
+  #answer-box()[
+    // Leave blank for student
+  ]
+]
+
+= Exercise 15: Confidence Intervals & Difference of Two Means
+
+#numed-question(
+  lead: [
+    A random sample of 16 tires is tested for tread life. The sample mean is 45,000 miles and the sample standard deviation is 3,000 miles.
+    Assuming tread life is normally distributed, construct a 95% confidence interval for the true mean tread life of this type of tire.
+  ],
+)[
+  #answer-box()[
+    // Im just spitting out formulas I've seen so far so they may be horseshit and symbols similarly questionable.
+    $
+      Z & = frac(macron(x) - mu, sigma/sqrt(n))
+    $
+    //somehow alpha comes in and makes the confidence interval or whatever this expression is:
+    $
+      z - alpha/2 sigma/sqrt(n) < mu < z + alpha/2 sigma/sqrt(n)
+    $
+    // also of unknown origins
+    $
+      (1 - alpha) & = "confidence interval" \
+        1 - alpha & = 0.95 \
+            alpha & = 0.05
+    $
+    So the confidence intervals:
+    $
+      z - 0.025 times 750 < mu < z + 0.025 times 750
+    $
+  ]
+
+  #answer-box()[
+    Since the population standard deviation $sigma$ is unknown and $n = 16$, we use a $t$-distribution with $dif f = n - 1 = 15$:
+    $
+      t & = frac(macron(x) - mu, s / sqrt(n))
+    $
+
+    For a $95%$ confidence level, $1 - alpha = 0.95 arrow.r alpha = 0.05$, so $alpha / 2 = 0.025$. From the $t$-table at $dif f = 15$, $t_(0.025) = 2.131$.
+
+    $
+       macron(x) - t_(alpha/2) frac(s, sqrt(n)) & < mu < macron(x) + t_(alpha/2) frac(s, sqrt(n)) \
+      45,000 - 2.131 times frac(3000, sqrt(16)) & < mu < 45,000 + 2.131 times frac(3000, sqrt(16)) \
+                              45,000 - 1,598.25 & < mu < 45,000 + 1,598.25 \
+                                      43,401.75 & < mu < 46,598.25
+    $
+  ]
+]
+
+#numed-question(
+  lead: [
+    Two different teaching methods are being compared.
+    Method A is used on a random sample of 12 students, yielding a mean test score of 82 with a standard deviation of 5.
+    Method B is used on a random sample of 15 students, yielding a mean test score of 78 with a standard deviation of 6.
+    Assuming the population variances are equal, test at the 5% significance level whether there is a significant difference in the mean scores of the two methods.
+  ],
+)[
+  #sub-question(
+    [State the null and alternative hypotheses.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Calculate the pooled sample variance and the test statistic.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [State your conclusion in the context of the problem.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+= Exercise 16: Testing Variances (Chi-Square & F-Test)
+
+#numed-question(
+  lead: [
+    A machine is supposed to fill bottles with a variance of no more than $0.01 "liters"^2$.
+    A random sample of 20 bottles yields a sample variance of $0.015 text"liters"^2$.
+    Test at the $alpha = 0.05$ level of significance whether the machine is operating outside its specifications (i.e., variance is greater than 0.01).
+  ],
+)[
+  #answer-box()[
+    // Leave blank for student
+  ]
+]
+
+#numed-question(
+  lead: [
+    Two different manufacturing processes produce steel rods.
+    A sample of 10 rods from Process 1 has a sample variance of $4.5 "mm"^2$.
+    A sample of 12 rods from Process 2 has a sample variance of $2.1 "mm"^2$.
+    Test the hypothesis at the 5% significance level that the variance of Process 1 is greater than that of Process 2.
+  ],
+)[
+  #sub-question(
+    [State the hypotheses and identify the test statistic distribution.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Compute the F-statistic and state the decision rule.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+= Exercise 17: Analysis of Variance (ANOVA)
+
+#numed-question(
+  lead: [
+    An agricultural experiment was conducted to compare the effectiveness of three different fertilizers on crop yield.
+    The following data represents the yield (in kg) for 4 randomly selected plots per fertilizer:
+    #align(center)[
+      #table(
+        columns: 4,
+        align: center,
+        "Plot", "Fertilizer A", "Fertilizer B", "Fertilizer C",
+        "1", "12", "18", "10",
+        "2", "15", "20", "11",
+        "3", "14", "19", "12",
+        "4", "13", "17", "9",
+      )
+    ]
+  ],
+)[
+  #sub-question(
+    [Calculate the Sum of Squares for Treatments (SSTr), Sum of Squares for Error (SSE), and Total Sum of Squares (SST).],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Construct the complete One-Way ANOVA table.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Test at $alpha = 0.05$ whether there is a significant difference in the mean yields among the three fertilizers.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
+
+= Exercise 18: Multiple Regression
+
+#numed-question(
+  lead: [
+    A real estate analyst is modeling the price of a house ($Y$, in thousands of dollars) based on its size ($X_1$, in hundreds of square feet) and its age ($X_2$, in years).
+    Using a sample of 20 houses, the estimated multiple regression equation is:
+    $
+      hat(Y) = 50 + 15 X_1 - 2 X_2
+    $
+    The Total Sum of Squares (SST) is 1200, and the Regression Sum of Squares (SSR) is 900.
+  ],
+)[
+  #sub-question(
+    [Interpret the meaning of the coefficients 15 and -2 in the context of this problem.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Calculate the coefficient of determination ($R^2$) and the adjusted $R^2$. Interpret the $R^2$ value.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+  #sub-question(
+    [Construct the ANOVA table for this multiple regression model and test the overall significance of the model at $alpha = 0.05$.],
+    answer: answer-box()[
+      // Leave blank for student
+    ],
+  )
+]
