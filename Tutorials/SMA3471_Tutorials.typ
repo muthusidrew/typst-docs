@@ -3027,19 +3027,32 @@ However I still used the four rules she gave since we'll be using tables ranging
   #sub-question(
     [State the null and alternative hypotheses to test if the mean lifetime is less than claimed.],
     answer: answer-box()[
-      // Leave blank for student
+      $
+        H_(0): & mu = 500 \
+        H_(a): & mu < 500
+      $
     ],
   )
   #sub-question(
     [Calculate the appropriate test statistic.],
     answer: answer-box()[
-      // Leave blank for student
+      Since we have the population standard deviation and $n > 30$:
+      $
+        z & = frac(macron(x) - mu_(0), frac(sigma, sqrt(n))) \
+          & = frac(485 - 500, 40/6) \
+          & = #((485 - 500) / (40 / 6)) \
+      $
     ],
   )
   #sub-question(
     [Using a 5% level of significance, state your conclusion in the context of the problem.],
     answer: answer-box()[
-      // Leave blank for student
+      This is a left tailed test so with $alpha = 0.05$:
+      $
+        z_(0.05) = -1.645
+      $
+
+      Since our test statistic falls in the rejection region at 5% level of significance there is sufficient evidence to verify the alternative hypothesis that the true mean lifetime of the batteries is less than 500 hours.
     ],
   )
 ]
@@ -3055,22 +3068,36 @@ However I still used the four rules she gave since we'll be using tables ranging
   #sub-question(
     [State the null and alternative hypotheses to test if the new method increases the mean score.],
     answer: answer-box()[
-      // Leave blank for student
+      $
+        H_(0): mu = 72\
+        H_(a): mu > 72
+      $
     ],
   )
   #sub-question(
     [Calculate the appropriate test statistic and state the degrees of freedom.],
     answer: answer-box()[
-      // Leave blank for student
+      The sample size is small and we only have the sample standard deviation so we use $t$ scores:
+      $
+        t & = frac(macron(x) - mu, s/sqrt(n)) \
+          & = frac(78 - 72, 10/4) \
+          & = #((78 - 72) / (10 / 4)) \
+      $
     ],
   )
   #sub-question(
     [Using a 1% level of significance, determine the critical value and state your conclusion.],
     answer: answer-box()[
-      // Leave blank for student
+      This is a right tailed test with df = 16 - 1 = 15 degrees of freedom:
+      $
+        t_(0.01) = 2.602
+      $
+      The test statistic is less than the critical value, it does not fall in the rejection region so we fail to reject the null hypothesis.
+      There is insufficient evidence to conclude the new teaching method increases the mean test score above 72.
     ],
   )
 ]
+
 = Exercise 14: Estimation Methods (MoM & MLE)
 
 #numed-question(
@@ -3119,33 +3146,12 @@ However I still used the four rules she gave since we'll be using tables ranging
   ],
 )[
   #answer-box()[
-    // Im just spitting out formulas I've seen so far so they may be horseshit and symbols similarly questionable.
-    $
-      Z & = frac(macron(x) - mu, sigma/sqrt(n))
-    $
-    //somehow alpha comes in and makes the confidence interval or whatever this expression is:
-    $
-      z - alpha/2 sigma/sqrt(n) < mu < z + alpha/2 sigma/sqrt(n)
-    $
-    // also of unknown origins
-    $
-      (1 - alpha) & = "confidence interval" \
-        1 - alpha & = 0.95 \
-            alpha & = 0.05
-    $
-    So the confidence intervals:
-    $
-      z - 0.025 times 750 < mu < z + 0.025 times 750
-    $
-  ]
-
-  #answer-box()[
-    Since the population standard deviation $sigma$ is unknown and $n = 16$, we use a $t$-distribution with $dif f = n - 1 = 15$:
+    Since the population standard deviation $sigma$ is unknown and $n = 16$, we use a $t$-distribution with $"df" = n - 1 = 15$:
     $
       t & = frac(macron(x) - mu, s / sqrt(n))
     $
 
-    For a $95%$ confidence level, $1 - alpha = 0.95 arrow.r alpha = 0.05$, so $alpha / 2 = 0.025$. From the $t$-table at $dif f = 15$, $t_(0.025) = 2.131$.
+    For a $95\%$ confidence level, $1 - alpha = 0.95 arrow.r alpha = 0.05$, so $alpha / 2 = 0.025$. From the $t$-table at $"df" = 15$, $t_(0.025) = 2.131$.
 
     $
        macron(x) - t_(alpha/2) frac(s, sqrt(n)) & < mu < macron(x) + t_(alpha/2) frac(s, sqrt(n)) \
@@ -3167,21 +3173,80 @@ However I still used the four rules she gave since we'll be using tables ranging
   #sub-question(
     [State the null and alternative hypotheses.],
     answer: answer-box()[
-      // Leave blank for student
+      $
+        H_0: & mu_A = mu_B \
+        H_a: & mu_A != mu_B
+      $
     ],
   )
   #sub-question(
     [Calculate the pooled sample variance and the test statistic.],
     answer: answer-box()[
-      // Leave blank for student
+      Given $n_A = 12, macron(x)_A = 82, s_A = 5$ and $n_B = 15, macron(x)_B = 78, s_B = 6$:
+
+      *1. Pooled Sample Variance ($s_p^2$):*
+      $
+        s_p^2 & = frac((n_A - 1)s_A^2 + (n_B - 1)s_B^2, n_A + n_B - 2) \
+              & = frac((12 - 1)(5^2) + (15 - 1)(6^2), 12 + 15 - 2) \
+              & = frac(11(25) + 14(36), 25) \
+              & = frac(275 + 504, 25) = frac(779, 25) = 31.16
+      $
+
+      *2. Test Statistic ($t$):*
+      $
+        t & = frac(macron(x)_A - macron(x)_B, sqrt(s_p^2 (1/n_A + 1/n_B))) \
+          & = frac(82 - 78, sqrt(31.16 (1/12 + 1/15))) \
+          & = frac(4, sqrt(31.16 (0.15))) \
+          & = frac(4, sqrt(4.674)) \
+          & = frac(4, 2.1619) approx 1.850
+      $
     ],
   )
   #sub-question(
     [State your conclusion in the context of the problem.],
     answer: answer-box()[
-      // Leave blank for student
+      This is a two-tailed test ($H_a: mu_A != mu_B$) with $"df" = 12 + 15 - 2 = 25$ and $alpha = 0.05$ (two-tail $0.05$, or one-tail $0.025$). From the $t$-table:
+      $
+        t_(0.025) = plus.minus 2.060
+      $
+      Since our test statistic $t = 1.850$ falls between $-2.060$ and $2.060$ ($|1.850| < 2.060$), it does not fall in the rejection region, so we *fail to reject $H_0$*.
+
+      *Conclusion:* At the 5% level of significance, there is insufficient evidence to conclude that there is a significant difference in the mean test scores between Method A and Method B.
     ],
   )
+]
+
+#numed-question(
+  lead: [
+    A bank wishing to determine the average amount of time a customer must wait to be served took a random sample of 100 customers and found that the mean waiting time was 7.2 minutes.
+    Assuming $sigma = 15$ minutes.
+    Find the 90 % confidence interval estimate of the mean waiting time for all the banks customers.
+  ],
+)[
+  #answer-box()[
+    Since $n$ is large and we know the population standard deviation, we use the $z$-score rather than the $t$-score.
+    At a 0.90 confidence level, $alpha = 0.10$, hence $alpha/2 = 0.05$.
+    The cumulative area to the left is $1 - 0.05 = 0.95$, which gives a critical value of $z_(0.05) = 1.645$ by interpolation.
+
+    The standard error is:
+    $
+      sigma_(macron(x)) & = frac(sigma, sqrt(n)) \
+                        & = 15/10 \
+                        & = 1.5
+    $
+
+    The margin of error is thus:
+    $
+      E & = z_(alpha/2) times sigma_(macron(x)) \
+        & = 1.645 times 1.5 \
+        & = #fmt-num(1.645 * 1.5)
+    $
+
+    The confidence interval is thus:
+    $
+      #fmt-num(7.2 - (1.645 * 1.5)) < mu < #fmt-num(7.2 + (1.645 * 1.5))
+    $
+  ]
 ]
 
 = Exercise 16: Testing Variances (Chi-Square & F-Test)
