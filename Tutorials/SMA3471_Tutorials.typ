@@ -3183,8 +3183,6 @@ However I still used the four rules she gave since we'll be using tables ranging
     [Calculate the pooled sample variance and the test statistic.],
     answer: answer-box()[
       Given $n_A = 12, macron(x)_A = 82, s_A = 5$ and $n_B = 15, macron(x)_B = 78, s_B = 6$:
-
-      *1. Pooled Sample Variance ($s_p^2$):*
       $
         s_p^2 & = frac((n_A - 1)s_A^2 + (n_B - 1)s_B^2, n_A + n_B - 2) \
               & = frac((12 - 1)(5^2) + (15 - 1)(6^2), 12 + 15 - 2) \
@@ -3192,7 +3190,6 @@ However I still used the four rules she gave since we'll be using tables ranging
               & = frac(275 + 504, 25) = frac(779, 25) = 31.16
       $
 
-      *2. Test Statistic ($t$):*
       $
         t & = frac(macron(x)_A - macron(x)_B, sqrt(s_p^2 (1/n_A + 1/n_B))) \
           & = frac(82 - 78, sqrt(31.16 (1/12 + 1/15))) \
@@ -3209,9 +3206,9 @@ However I still used the four rules she gave since we'll be using tables ranging
       $
         t_(0.025) = plus.minus 2.060
       $
-      Since our test statistic $t = 1.850$ falls between $-2.060$ and $2.060$ ($|1.850| < 2.060$), it does not fall in the rejection region, so we *fail to reject $H_0$*.
+      Since our test statistic $t = 1.850$ falls between $-2.060$ and $2.060$ ($|1.850| < 2.060$), it does not fall in the rejection region, so we fail to reject $H_0$.
 
-      *Conclusion:* At the 5% level of significance, there is insufficient evidence to conclude that there is a significant difference in the mean test scores between Method A and Method B.
+      At the 5% level of significance, there is insufficient evidence to conclude that there is a significant difference in the mean test scores between Method A and Method B.
     ],
   )
 ]
@@ -3259,7 +3256,19 @@ However I still used the four rules she gave since we'll be using tables ranging
   ],
 )[
   #answer-box()[
-    // Leave blank for student
+    // I doubt we need to state the null and alternative hypotheses here nonetheless
+    $
+      H_(0): & sigma^2 = 0.01 \
+      H_(a): & sigma^2 > 0.01
+    $
+    Our test statistic is:
+    $
+      chi^2 & = frac((n - 1) s^2, sigma^2) \
+            & = frac(19 times 0.015, 0.01) \
+            & = #fmt-num((19 * 0.015) / 0.01)
+    $
+    The critical value is $chi_(0.05)^2 = 30.144$ since our test statistic is less than this critical value we fail to reject the null hypothesis concluding.
+    We therefore conclude at 5% level of significance there is insufficient evidence to prove the machines filling variance is greater than $0.01 "liters"^2$
   ]
 ]
 
@@ -3274,13 +3283,29 @@ However I still used the four rules she gave since we'll be using tables ranging
   #sub-question(
     [State the hypotheses and identify the test statistic distribution.],
     answer: answer-box()[
-      // Leave blank for student
+      $
+        H_0: & sigma_1^2 = sigma_2^2 \
+        H_a: & sigma_1^2 > sigma_2^2
+      $
+      Since we are comparing two sample variances from independent samples, the test statistic follows an *$F$-distribution* with numerator degrees of freedom $"df"_1 = n_1 - 1 = 9$ and denominator degrees of freedom $"df"_2 = n_2 - 1 = 11$.
     ],
   )
   #sub-question(
     [Compute the F-statistic and state the decision rule.],
     answer: answer-box()[
-      // Leave blank for student
+      $
+        F & = frac(s_1^2, s_2^2) \
+          & = frac(4.5, 2.1) \
+          & approx 2.143
+      $
+
+      This is a right-tailed test ($H_a: sigma_1^2 > sigma_2^2$) at $alpha = 0.05$ with $"df"_1 = 9$ and $"df"_2 = 11$. From the $F$-table, the critical value is:
+      $
+        F_(0.05)(9, 11) = 2.90
+      $
+      Reject $H_0$ if $F > 2.90$; otherwise, fail to reject $H_0$.
+
+      Since $F = 2.143 < 2.90$, we *fail to reject $H_0$*. At the 5% significance level, there is insufficient evidence to conclude that the variance of Process 1 is greater than that of Process 2.
     ],
   )
 ]
